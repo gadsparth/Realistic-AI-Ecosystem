@@ -1,0 +1,2910 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Realistic AI Ecosystem | Premium Agentic AI & Design Engineering Agency</title>
+    <meta name="description" content="Realistic AI Ecosystem designs and constructs premium agentic architectures, cognitive automations, self-assembling web systems, and high-fidelity mobile apps." />
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#030303',
+              cardbg: '#09090b',
+              accent: '#0ea5e9',
+              accentHover: '#0284c7',
+              blueGrad: '#2563eb',
+            },
+            fontFamily: {
+              heading: ['Outfit', 'sans-serif'],
+              sans: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS utilities (Scrollbar, Glassmorphism, animations) -->
+    <style type="text/css">
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #030303;
+        color: #f8fafc;
+        overflow-x: hidden;
+      }
+      /* Custom premium scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #030303;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #0ea5e9;
+      }
+      
+      /* Glassmorphism utility */
+      .glass-card {
+        background: rgba(9, 9, 11, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      
+      .shadow-glow {
+        box-shadow: 0 0 25px rgba(99, 102, 241, 0.15), inset 0 1px 1px rgba(255,255,255,0.05);
+      }
+
+      /* Dynamic Keyframes for micro-interactions */
+      @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+      }
+      .animate-shimmer {
+        animation: shimmer 1.2s infinite;
+      }
+      @keyframes pulseHeight {
+        0% { height: 15%; }
+        100% { height: 100%; }
+      }
+      @keyframes soundBar {
+        0% { transform: scaleY(0.4); }
+        100% { transform: scaleY(1.4); }
+      }
+      .animate-soundwave {
+        animation: soundBar 0.8s ease-in-out infinite alternate;
+      }
+      @keyframes pinScale {
+        0% { transform: scale(0); opacity: 0; }
+        60% { transform: scale(1.25); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .animate-pin-scale {
+        animation: pinScale 0.5s ease-out forwards;
+      }
+      
+      /* Custom cursor styles */
+      .custom-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        background-color: white;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: difference;
+      }
+      .custom-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transition: border-color 0.3s, background-color 0.3s;
+      }
+      
+      /* Lenis Smooth Scroll Overrides */
+      html.lenis, html.lenis body {
+        height: auto;
+      }
+      .lenis.lenis-smooth {
+        scroll-behavior: auto !important;
+      }
+      .lenis.lenis-smooth [data-lenis-prevent] {
+        overscroll-behavior: contain;
+      }
+      .lenis.lenis-stopped {
+        overflow: hidden;
+      }
+
+      /* Phone Shell Hover HUD styling */
+      #phone-shell:hover #phone-hover-hud {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      
+      /* Quote Modal styles */
+      #quote-modal select option {
+        background: #09090b;
+        color: #f8fafc;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- 1. Custom Interactive Cursors -->
+    <div id="cursor-dot" class="custom-dot"></div>
+    <div id="cursor-ring" class="custom-ring hidden md:block"></div>
+
+    <!-- 2. Ambient Background Layer -->
+    <div class="fixed inset-0 w-full h-full -z-50 pointer-events-none bg-[#030303] overflow-hidden">
+      <div class="absolute top-[-25%] left-[-15%] w-[65%] h-[65%] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.12),transparent_70%)] blur-[100px]"></div>
+      <div class="absolute bottom-[-15%] right-[-15%] w-[75%] h-[75%] rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.12),transparent_70%)] blur-[120px]"></div>
+      <div class="absolute top-[35%] right-[5%] w-[55%] h-[55%] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.08),transparent_70%)] blur-[100px]"></div>
+      <canvas id="bg-canvas" class="block w-full h-full opacity-70"></canvas>
+    </div>
+
+    <!-- 3. Floating Navbar -->
+    <nav class="fixed top-6 left-0 right-0 z-50 px-4 md:px-8 max-w-6xl mx-auto flex items-center justify-between py-3 px-6 rounded-full border border-white/10 bg-black/45 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]">
+      <div onclick="scrollToSection('hero-section')" class="flex items-center gap-2 cursor-pointer font-heading font-extrabold text-lg text-white tracking-wider hover:opacity-85 transition-opacity">
+        <div class="p-1.5 rounded-lg bg-gradient-to-tr from-indigo-500 to-cyan-500 shadow-glow flex items-center justify-center">
+          <i data-lucide="cpu" class="w-4 h-4 text-white animate-pulse"></i>
+        </div>
+        <span>Realistic AI Ecosystem</span>
+      </div>
+
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <button onclick="scrollToSection('services')" class="nav-link cursor-pointer hover:text-white transition-colors py-1 px-1.5 relative text-slate-400" data-sec="services">
+          Services
+        </button>
+        <button onclick="scrollToSection('agentic')" class="nav-link cursor-pointer hover:text-white transition-colors py-1 px-1.5 relative text-slate-400" data-sec="agentic">
+          Agentic AI
+        </button>
+        <button onclick="scrollToSection('automation')" class="nav-link cursor-pointer hover:text-white transition-colors py-1 px-1.5 relative text-slate-400" data-sec="automation">
+          Workflows
+        </button>
+        <button onclick="scrollToSection('webdev')" class="nav-link cursor-pointer hover:text-white transition-colors py-1 px-1.5 relative text-slate-400" data-sec="webdev">
+          UI Lab
+        </button>
+        <button onclick="scrollToSection('portfolio')" class="nav-link cursor-pointer hover:text-white transition-colors py-1 px-1.5 relative text-slate-400" data-sec="portfolio">
+          Portfolio
+        </button>
+        <button onclick="scrollToSection('contact')" class="nav-link cursor-pointer hover:text-white transition-colors py-1 px-1.5 relative text-slate-400" data-sec="contact">
+          Contact
+        </button>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-md border border-white/5 bg-white/5 font-mono text-xs text-indigo-400 font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+          <span id="sys-clock">SYS:00:00:00</span>
+        </div>
+        <button onclick="openQuoteModal()" class="hidden md:block magnetic-btn px-5 py-2 text-xs font-bold text-white rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.4)] shadow-md transition-shadow">
+          Get A Quote
+        </button>
+        <!-- Hamburger Menu Button -->
+        <button onclick="toggleMobileMenu()" class="flex md:hidden w-8 h-8 rounded-full border border-white/10 bg-white/5 items-center justify-center text-slate-300 hover:text-white cursor-pointer transition-colors" aria-label="Toggle Navigation">
+          <i data-lucide="menu" id="menu-icon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MAIN SCROLL STORY CONTENT -->
+    <main class="relative w-full">
+
+      <!-- SECTION 1: HERO CONTAINER (h-[220vh]) -->
+      <section id="hero-section" class="relative h-[220vh] w-full bg-[#030303]">
+        <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-center items-center">
+          <canvas id="hero-canvas" class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"></canvas>
+          <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#030303] z-1 pointer-events-none"></div>
+
+          <div id="hero-text" style="opacity: 0; transform: translateY(40px);" class="relative z-10 text-center max-w-4xl px-6 flex flex-col items-center select-none">
+            <div class="mb-6 flex items-center gap-2 px-3 py-1.5 rounded-full border border-indigo-500/20 bg-indigo-500/5 text-indigo-400 font-mono text-xs tracking-wider uppercase">
+              <i data-lucide="terminal" class="w-3.5 h-3.5 animate-pulse"></i>
+              <span>Autonomous Intelligence Engine Connected</span>
+            </div>
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-heading font-extrabold tracking-tight text-white mb-6 leading-[1.1] max-w-3xl">
+              Building Intelligent Systems That <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-500 bg-clip-text text-transparent filter drop-shadow-[0_0_15px_rgba(99,102,241,0.2)]">Think, Automate & Scale</span>
+            </h1>
+            <p class="text-slate-400 text-base md:text-xl font-light mb-10 max-w-2xl leading-relaxed">
+              We engineer premium agentic workflows, self-assembling interfaces, and next-generation automated architectures to scale business operations autonomously.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center gap-5 justify-center">
+              <button onclick="scrollToSection('contact')" class="magnetic-btn px-8 py-4 rounded-full bg-white text-black font-semibold text-sm hover:bg-slate-100 shadow-[0_4px_24px_rgba(255,255,255,0.25)] flex items-center gap-2 cursor-pointer">
+                <span>Start Your AI Journey</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-black"></i>
+              </button>
+              <button onclick="scrollToSection('services')" class="magnetic-btn px-8 py-4 rounded-full border border-white/10 hover:border-white/20 bg-white/5 text-white font-semibold text-sm backdrop-blur-md flex items-center gap-2 cursor-pointer">
+                <span>View Our Work</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-500 text-xs font-mono tracking-widest uppercase pointer-events-none">
+            <span class="animate-bounce">↓</span>
+            <span id="scroll-prompt">Scroll to Repair & Boot</span>
+            <div class="w-[120px] h-[3px] bg-slate-900 rounded-full overflow-hidden mt-1">
+              <div id="hero-scroll-bar" class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 w-0 transition-all duration-100 ease-out"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: SERVICES -->
+      <section id="services" class="relative min-h-screen py-24 px-6 max-w-7xl mx-auto flex flex-col justify-center">
+        <div class="text-center md:text-left mb-16 max-w-2xl">
+          <h2 class="text-sm font-mono tracking-widest text-indigo-400 uppercase mb-4">Core Ecosystem</h2>
+          <h3 class="text-3xl md:text-5xl font-heading font-extrabold text-white leading-tight">
+            Supercharging Businesses with <span class="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">Cognitive Capabilities</span>
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Card 1: Agentic AI -->
+          <div class="tilt-card relative group cursor-default h-full rounded-[24px] border border-white/5 bg-[#09090b]/80 backdrop-blur-xl p-8 overflow-hidden flex flex-col justify-between shadow-glow hover:border-indigo-500/20 transition-all duration-300">
+            <div class="card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style="background: radial-gradient(circle 180px at var(--mx, 50%) var(--my, 50%), rgba(59, 130, 246, 0.15), transparent)"></div>
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-500 to-indigo-500 p-0.5 mb-6 flex items-center justify-center relative">
+                <div class="absolute inset-0 rounded-xl bg-gradient-to-tr from-blue-500 to-indigo-500 opacity-40 blur-md pointer-events-none"></div>
+                <i data-lucide="cpu" class="w-5 h-5 text-white relative z-10"></i>
+              </div>
+              <h4 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">Agentic AI</h4>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">Engineering self-directed AI agents that construct plans, execute workflows, and optimize operations autonomously.</p>
+            </div>
+            <div>
+              <div class="h-8 mb-6 flex items-center overflow-hidden border-t border-white/5 pt-4">
+                <div class="flex gap-2.5 items-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-400 group-hover:animate-ping"></span>
+                  <span class="w-8 h-[2px] bg-blue-500/20 relative overflow-hidden">
+                    <span class="absolute inset-0 bg-blue-400 opacity-0 group-hover:opacity-100 animate-shimmer"></span>
+                  </span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[10px] font-mono tracking-wider font-semibold text-slate-500 bg-white/[0.02] border border-white/5 py-1 px-2 rounded-md">LLM Chains</span>
+                <span class="text-[10px] font-mono tracking-wider font-semibold text-slate-500 bg-white/[0.02] border border-white/5 py-1 px-2 rounded-md">VectorDBs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: AI Automations -->
+          <div class="tilt-card relative group cursor-default h-full rounded-[24px] border border-white/5 bg-[#09090b]/80 backdrop-blur-xl p-8 overflow-hidden flex flex-col justify-between shadow-glow hover:border-indigo-500/20 transition-all duration-300">
+            <div class="card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style="background: radial-gradient(circle 180px at var(--mx, 50%) var(--my, 50%), rgba(168, 85, 247, 0.15), transparent)"></div>
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-purple-500 to-indigo-500 p-0.5 mb-6 flex items-center justify-center relative">
+                <div class="absolute inset-0 rounded-xl bg-gradient-to-tr from-purple-500 to-indigo-500 opacity-40 blur-md pointer-events-none"></div>
+                <i data-lucide="zap" class="w-5 h-5 text-white relative z-10"></i>
+              </div>
+              <h4 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">AI Automations</h4>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">Streamlining business pipelines by connecting enterprise tools with cognitive automation engines.</p>
+            </div>
+            <div>
+              <div class="h-8 mb-6 flex items-center overflow-hidden border-t border-white/5 pt-4">
+                <div class="flex gap-1.5 items-end h-4">
+                  <div class="w-1 bg-purple-500 rounded-t h-2 group-hover:h-4 transition-all"></div>
+                  <div class="w-1 bg-purple-500 rounded-t h-1.5 group-hover:h-3 transition-all"></div>
+                  <div class="w-1 bg-purple-500 rounded-t h-3.5 group-hover:h-5 transition-all"></div>
+                  <div class="w-1 bg-purple-500 rounded-t h-1 group-hover:h-3 transition-all"></div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[10px] font-mono tracking-wider font-semibold text-slate-500 bg-white/[0.02] border border-white/5 py-1 px-2 rounded-md">n8n / Make</span>
+                <span class="text-[10px] font-mono tracking-wider font-semibold text-slate-500 bg-white/[0.02] border border-white/5 py-1 px-2 rounded-md">API Flows</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: AI Consulting -->
+          <div class="tilt-card relative group cursor-default h-full rounded-[24px] border border-white/5 bg-[#09090b]/80 backdrop-blur-xl p-8 overflow-hidden flex flex-col justify-between shadow-glow hover:border-indigo-500/20 transition-all duration-300">
+            <div class="card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style="background: radial-gradient(circle 180px at var(--mx, 50%) var(--my, 50%), rgba(99, 102, 241, 0.15), transparent)"></div>
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-500 to-cyan-500 p-0.5 mb-6 flex items-center justify-center relative">
+                <div class="absolute inset-0 rounded-xl bg-gradient-to-tr from-indigo-500 to-cyan-500 opacity-40 blur-md pointer-events-none"></div>
+                <i data-lucide="compass" class="w-5 h-5 text-white relative z-10"></i>
+              </div>
+              <h4 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">AI Consulting</h4>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">Formulating robust enterprise AI integration roadmaps, data governance schemes, and scalability audits.</p>
+            </div>
+            <div>
+              <div class="h-8 mb-6 flex items-center overflow-hidden border-t border-white/5 pt-4">
+                <div class="w-5 h-5 rounded-full border border-indigo-500/30 relative flex items-center justify-center group-hover:animate-spin">
+                  <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 absolute top-0"></div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[10px] font-mono tracking-wider font-semibold text-slate-500 bg-white/[0.02] border border-white/5 py-1 px-2 rounded-md">Feasibility</span>
+                <span class="text-[10px] font-mono tracking-wider font-semibold text-slate-500 bg-white/[0.02] border border-white/5 py-1 px-2 rounded-md">ROI Model</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Website Design -->
+          <div class="tilt-card relative group cursor-default h-full rounded-[24px] border border-white/5 bg-[#09090b]/80 backdrop-blur-xl p-8 overflow-hidden flex flex-col justify-between shadow-glow hover:border-indigo-500/20 transition-all duration-300">
+            <div class="card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style="background: radial-gradient(circle 180px at var(--mx, 50%) var(--my, 50%), rgba(236, 72, 153, 0.15), transparent)"></div>
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-pink-500 to-rose-500 p-0.5 mb-6 flex items-center justify-center relative">
+                <div class="absolute inset-0 rounded-xl bg-gradient-to-tr from-pink-500 to-rose-500 opacity-40 blur-md pointer-events-none"></div>
+                <i data-lucide="layers" class="w-5 h-5 text-white relative z-10"></i>
+              </div>
+              <h4 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">Website Design</h4>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">Crafting luxury, award-winning user interfaces characterized by deep layers, cinematic depth, and micro-motion.</p>
+            </div>
+            <div>
+              <div class="h-8 mb-6 flex items-center overflow-hidden border-t border-white/5 pt-4">
+                <div class="flex flex-col gap-1 w-8">
+                  <div class="h-[2px] bg-pink-500 transition-all group-hover:w-full w-2/3"></div>
+                  <div class="h-[2px] bg-rose-400 transition-all group-hover:w-2/3 w-full"></div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[10px] font-mono tracking-wider font-semibold text-slate-500 bg-white/[0.02] border border-white/5 py-1 px-2 rounded-md">Figma</span>
+                <span class="text-[10px] font-mono tracking-wider font-semibold text-slate-500 bg-white/[0.02] border border-white/5 py-1 px-2 rounded-md">Cinematic</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5: Website Dev -->
+          <div class="tilt-card relative group cursor-default h-full rounded-[24px] border border-white/5 bg-[#09090b]/80 backdrop-blur-xl p-8 overflow-hidden flex flex-col justify-between shadow-glow hover:border-indigo-500/20 transition-all duration-300">
+            <div class="card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style="background: radial-gradient(circle 180px at var(--mx, 50%) var(--my, 50%), rgba(6, 182, 212, 0.15), transparent)"></div>
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-500 p-0.5 mb-6 flex items-center justify-center relative">
+                <div class="absolute inset-0 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-500 opacity-40 blur-md pointer-events-none"></div>
+                <i data-lucide="code" class="w-5 h-5 text-white relative z-10"></i>
+              </div>
+              <h4 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">Website Development</h4>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">Developing high-performance, responsive codebases built for smooth interactions and fluid layouts.</p>
+            </div>
+            <div>
+              <div class="h-8 mb-6 flex items-center overflow-hidden border-t border-white/5 pt-4">
+                <span class="font-mono text-[9px] text-cyan-400/70 group-hover:text-white transition-colors">&lt;system_compile /&gt;</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[10px] font-mono tracking-wider font-semibold text-slate-500 bg-white/[0.02] border border-white/5 py-1 px-2 rounded-md">Next.js</span>
+                <span class="text-[10px] font-mono tracking-wider font-semibold text-slate-500 bg-white/[0.02] border border-white/5 py-1 px-2 rounded-md">GSAP Engine</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: Mobile App Dev -->
+          <div class="tilt-card relative group cursor-default h-full rounded-[24px] border border-white/5 bg-[#09090b]/80 backdrop-blur-xl p-8 overflow-hidden flex flex-col justify-between shadow-glow hover:border-indigo-500/20 transition-all duration-300">
+            <div class="card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style="background: radial-gradient(circle 180px at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.15), transparent)"></div>
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 p-0.5 mb-6 flex items-center justify-center relative">
+                <div class="absolute inset-0 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 opacity-40 blur-md pointer-events-none"></div>
+                <i data-lucide="smartphone" class="w-5 h-5 text-white relative z-10"></i>
+              </div>
+              <h4 class="text-xl font-heading font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">Mobile App Development</h4>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">Building premium, high-speed applications with native-grade interfaces and interactive layouts.</p>
+            </div>
+            <div>
+              <div class="h-8 mb-6 flex items-center overflow-hidden border-t border-white/5 pt-4">
+                <div class="w-7 h-4 border border-emerald-500/30 rounded relative overflow-hidden">
+                  <div class="w-3 h-full bg-emerald-500/20 absolute top-0 left-0 transition-all duration-300 group-hover:translate-x-4"></div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[10px] font-mono tracking-wider font-semibold text-slate-500 bg-white/[0.02] border border-white/5 py-1 px-2 rounded-md">React Native</span>
+                <span class="text-[10px] font-mono tracking-wider font-semibold text-slate-500 bg-white/[0.02] border border-white/5 py-1 px-2 rounded-md">Swift UI</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SVG PIPELINE CONNECTOR -->
+      <div class="connector-container relative w-full flex justify-center pointer-events-none h-[150px]">
+        <svg class="w-10 h-full overflow-visible" viewBox="0 0 40 150" fill="none">
+          <path d="M20,0 L20,150" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round" class="opacity-20"></path>
+          <path d="M20,0 L20,150" stroke="url(#connector-grad-1)" stroke-width="2.5" stroke-linecap="round" class="opacity-75"></path>
+          <circle class="energy-pulse" cx="20" cy="0" r="4.5" fill="#38bdf8" style="filter: drop-shadow(0 0 8px #38bdf8)"></circle>
+          <defs>
+            <linearGradient id="connector-grad-1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c084fc"></stop>
+              <stop offset="50%" stop-color="#3b82f6"></stop>
+              <stop offset="100%" stop-color="#22d3ee"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- SECTION 3: AGENTIC AI (h-[160vh]) -->
+      <section id="agentic" class="relative h-[160vh] w-full bg-[#030303]">
+        <div class="sticky top-0 h-screen w-full flex flex-col justify-center items-center overflow-hidden">
+          
+          <div class="absolute top-24 left-6 md:left-12 max-w-xl z-10 pointer-events-none">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="brain-circuit" class="w-5 h-5 text-indigo-400 animate-pulse"></i>
+              <span class="text-xs font-mono tracking-widest text-indigo-400 uppercase">System Visualizer // Agentic AI</span>
+            </div>
+            <h3 class="text-3xl md:text-5xl font-heading font-extrabold text-white mb-4 leading-tight">
+              Visualizing AI <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Thought Pathways</span>
+            </h3>
+            <p id="agentic-status-text" class="text-slate-400 text-sm md:text-base font-light leading-relaxed">
+              Scroll down to align neural circuits and synthesize the network.
+            </p>
+          </div>
+
+          <canvas id="agentic-canvas" class="block w-full h-[85vh] cursor-crosshair relative z-2"></canvas>
+
+          <div class="absolute bottom-12 right-6 md:right-12 w-72 md:w-80 rounded-2xl border border-white/5 bg-[#09090b]/80 backdrop-blur-xl p-5 z-10 font-mono text-[10px] text-slate-400 shadow-2xl">
+            <div class="flex justify-between border-b border-white/5 pb-2 mb-3 items-center">
+              <span class="text-indigo-400 font-bold uppercase tracking-wider">Network Log Terminal</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            </div>
+            <div id="agentic-terminal-logs" class="flex flex-col gap-2 h-28 overflow-y-auto">
+              <span class="text-slate-600 italic">SYSTEM IDLE: Click on network nodes to run processes...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SVG PIPELINE CONNECTOR -->
+      <div class="connector-container relative w-full flex justify-center pointer-events-none h-[150px]">
+        <svg class="w-10 h-full overflow-visible" viewBox="0 0 40 150" fill="none">
+          <path d="M20,0 L20,150" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round" class="opacity-20"></path>
+          <path d="M20,0 L20,150" stroke="url(#connector-grad-2)" stroke-width="2.5" stroke-linecap="round" class="opacity-75"></path>
+          <circle class="energy-pulse" cx="20" cy="0" r="4.5" fill="#38bdf8" style="filter: drop-shadow(0 0 8px #38bdf8)"></circle>
+          <defs>
+            <linearGradient id="connector-grad-2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c084fc"></stop>
+              <stop offset="50%" stop-color="#3b82f6"></stop>
+              <stop offset="100%" stop-color="#22d3ee"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- SECTION 4: WORKFLOWS (h-[200vh]) -->
+      <section id="automation" class="relative h-[200vh] w-full bg-[#030303] py-24 px-6">
+        <div class="sticky top-0 h-screen w-full flex flex-col justify-center items-center overflow-hidden">
+          
+          <div class="text-center max-w-xl mb-12 relative z-10">
+            <h2 class="text-sm font-mono tracking-widest text-indigo-400 uppercase mb-3">Orchestration Schematic</h2>
+            <h3 class="text-3xl md:text-5xl font-heading font-extrabold text-white leading-tight">
+              Autonomous Workflows <span class="bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">Executing Live</span>
+            </h3>
+            <p class="text-slate-400 text-sm md:text-base font-light mt-3">Scroll down to watch a lead convert through our fully autonomous ecosystem.</p>
+          </div>
+
+          <div class="relative w-full max-w-4xl h-[55vh] flex justify-center items-center">
+            
+            <svg class="absolute inset-0 w-full h-full pointer-events-none overflow-visible" viewBox="0 0 800 400" fill="none">
+              <path d="M 100,60 L 700,60 C 740,60 740,180 700,180 L 100,180 C 60,180 60,300 100,300 L 700,300" stroke="rgba(255,255,255,0.03)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path id="wf-pipeline-path" d="M 100,60 L 700,60 C 740,60 740,180 700,180 L 100,180 C 60,180 60,300 100,300 L 700,300" stroke="url(#automation-flow-grad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="filter drop-shadow-[0_0_8px_rgba(99,102,241,0.5)]"></path>
+              <circle id="wf-pulse" cx="100" cy="60" r="6" fill="#22d3ee" class="filter drop-shadow-[0_0_12px_#22d3ee]"></circle>
+              <defs>
+                <linearGradient id="automation-flow-grad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#3b82f6"></stop>
+                  <stop offset="50%" stop-color="#8b5cf6"></stop>
+                  <stop offset="100%" stop-color="#06b6d4"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <!-- Serpentine Nodes Grid -->
+            <div id="wf-nodes-container" class="absolute inset-0 w-full h-full grid grid-rows-3 grid-cols-3 items-center">
+              
+              <!-- Lead Ingestion (Row 1 Col 1) -->
+              <div class="flex justify-center wf-node-item" style="grid-row-start:1; grid-column-start:1;">
+                <div class="w-[190px] md:w-[220px] rounded-2xl border border-white/5 bg-[#09090b]/40 opacity-40 p-4 transition-all duration-300 flex items-center gap-3 relative z-10">
+                  <span class="status-dot absolute top-2 right-2 w-2 h-2 rounded-full hidden bg-emerald-500"></span>
+                  <div class="icon-container p-2.5 rounded-lg border bg-white/5 border-white/5"><i data-lucide="user" class="w-4 h-4 text-slate-500"></i></div>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-bold font-heading text-slate-500 label-text">Lead Ingestion</span>
+                    <span class="text-[9px] text-slate-500 font-light mt-0.5 leading-snug truncate w-[110px] md:w-[130px] desc-text">New contact triggers webhooks</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AI Agent Triage (Row 1 Col 2) -->
+              <div class="flex justify-center wf-node-item" style="grid-row-start:1; grid-column-start:2;">
+                <div class="w-[190px] md:w-[220px] rounded-2xl border border-white/5 bg-[#09090b]/40 opacity-40 p-4 transition-all duration-300 flex items-center gap-3 relative z-10">
+                  <span class="status-dot absolute top-2 right-2 w-2 h-2 rounded-full hidden bg-emerald-500"></span>
+                  <div class="icon-container p-2.5 rounded-lg border bg-white/5 border-white/5"><i data-lucide="cpu" class="w-4 h-4 text-slate-500"></i></div>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-bold font-heading text-slate-500 label-text">AI Agent Triage</span>
+                    <span class="text-[9px] text-slate-500 font-light mt-0.5 leading-snug truncate w-[110px] md:w-[130px] desc-text">Reads data & intent</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Decision Engine (Row 1 Col 3) -->
+              <div class="flex justify-center wf-node-item" style="grid-row-start:1; grid-column-start:3;">
+                <div class="w-[190px] md:w-[220px] rounded-2xl border border-white/5 bg-[#09090b]/40 opacity-40 p-4 transition-all duration-300 flex items-center gap-3 relative z-10">
+                  <span class="status-dot absolute top-2 right-2 w-2 h-2 rounded-full hidden bg-emerald-500"></span>
+                  <div class="icon-container p-2.5 rounded-lg border bg-white/5 border-white/5"><i data-lucide="shield-alert" class="w-4 h-4 text-slate-500"></i></div>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-bold font-heading text-slate-500 label-text">Decision Engine</span>
+                    <span class="text-[9px] text-slate-500 font-light mt-0.5 leading-snug truncate w-[110px] md:w-[130px] desc-text">Evaluates workflow path</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CRM Sync (Row 2 Col 3) -->
+              <div class="flex justify-center wf-node-item" style="grid-row-start:2; grid-column-start:3;">
+                <div class="w-[190px] md:w-[220px] rounded-2xl border border-white/5 bg-[#09090b]/40 opacity-40 p-4 transition-all duration-300 flex items-center gap-3 relative z-10">
+                  <span class="status-dot absolute top-2 right-2 w-2 h-2 rounded-full hidden bg-emerald-500"></span>
+                  <div class="icon-container p-2.5 rounded-lg border bg-white/5 border-white/5"><i data-lucide="database" class="w-4 h-4 text-slate-500"></i></div>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-bold font-heading text-slate-500 label-text">CRM Sync</span>
+                    <span class="text-[9px] text-slate-500 font-light mt-0.5 leading-snug truncate w-[110px] md:w-[130px] desc-text">Updates pipeline details</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Email Dispatch (Row 2 Col 2) -->
+              <div class="flex justify-center wf-node-item" style="grid-row-start:2; grid-column-start:2;">
+                <div class="w-[190px] md:w-[220px] rounded-2xl border border-white/5 bg-[#09090b]/40 opacity-40 p-4 transition-all duration-300 flex items-center gap-3 relative z-10">
+                  <span class="status-dot absolute top-2 right-2 w-2 h-2 rounded-full hidden bg-emerald-500"></span>
+                  <div class="icon-container p-2.5 rounded-lg border bg-white/5 border-white/5"><i data-lucide="mail" class="w-4 h-4 text-slate-500"></i></div>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-bold font-heading text-slate-500 label-text">Email Dispatch</span>
+                    <span class="text-[9px] text-slate-500 font-light mt-0.5 leading-snug truncate w-[110px] md:w-[130px] desc-text">Delivers custom deck</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Calendar Book (Row 2 Col 1) -->
+              <div class="flex justify-center wf-node-item" style="grid-row-start:2; grid-column-start:1;">
+                <div class="w-[190px] md:w-[220px] rounded-2xl border border-white/5 bg-[#09090b]/40 opacity-40 p-4 transition-all duration-300 flex items-center gap-3 relative z-10">
+                  <span class="status-dot absolute top-2 right-2 w-2 h-2 rounded-full hidden bg-emerald-500"></span>
+                  <div class="icon-container p-2.5 rounded-lg border bg-white/5 border-white/5"><i data-lucide="calendar" class="w-4 h-4 text-slate-500"></i></div>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-bold font-heading text-slate-500 label-text">Calendar Book</span>
+                    <span class="text-[9px] text-slate-500 font-light mt-0.5 leading-snug truncate w-[110px] md:w-[130px] desc-text">Schedules introductory call</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slack Alert (Row 3 Col 1) -->
+              <div class="flex justify-center wf-node-item" style="grid-row-start:3; grid-column-start:1;">
+                <div class="w-[190px] md:w-[220px] rounded-2xl border border-white/5 bg-[#09090b]/40 opacity-40 p-4 transition-all duration-300 flex items-center gap-3 relative z-10">
+                  <span class="status-dot absolute top-2 right-2 w-2 h-2 rounded-full hidden bg-emerald-500"></span>
+                  <div class="icon-container p-2.5 rounded-lg border bg-white/5 border-white/5"><i data-lucide="message-square" class="w-4 h-4 text-slate-500"></i></div>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-bold font-heading text-slate-500 label-text">Slack Alert</span>
+                    <span class="text-[9px] text-slate-500 font-light mt-0.5 leading-snug truncate w-[110px] md:w-[130px] desc-text">Pings team with lead bio</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Setup (Row 3 Col 2) -->
+              <div class="flex justify-center wf-node-item" style="grid-row-start:3; grid-column-start:2;">
+                <div class="w-[190px] md:w-[220px] rounded-2xl border border-white/5 bg-[#09090b]/40 opacity-40 p-4 transition-all duration-300 flex items-center gap-3 relative z-10">
+                  <span class="status-dot absolute top-2 right-2 w-2 h-2 rounded-full hidden bg-emerald-500"></span>
+                  <div class="icon-container p-2.5 rounded-lg border bg-white/5 border-white/5"><i data-lucide="credit-card" class="w-4 h-4 text-slate-500"></i></div>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-bold font-heading text-slate-500 label-text">Payment Setup</span>
+                    <span class="text-[9px] text-slate-500 font-light mt-0.5 leading-snug truncate w-[110px] md:w-[130px] desc-text">Generates contract invoice</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Flow Completed (Row 3 Col 3) -->
+              <div class="flex justify-center wf-node-item" style="grid-row-start:3; grid-column-start:3;">
+                <div class="w-[190px] md:w-[220px] rounded-2xl border border-white/5 bg-[#09090b]/40 opacity-40 p-4 transition-all duration-300 flex items-center gap-3 relative z-10">
+                  <span class="status-dot absolute top-2 right-2 w-2 h-2 rounded-full hidden bg-emerald-500"></span>
+                  <div class="icon-container p-2.5 rounded-lg border bg-white/5 border-white/5"><i data-lucide="check-circle" class="w-4 h-4 text-slate-500"></i></div>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-bold font-heading text-slate-500 label-text">Flow Completed</span>
+                    <span class="text-[9px] text-slate-500 font-light mt-0.5 leading-snug truncate w-[110px] md:w-[130px] desc-text">Process successfully archived</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="mt-8 flex gap-4 text-[10px] font-mono text-slate-600 bg-white/[0.01] border border-white/5 rounded-full px-5 py-2">
+            <span>PIPELINE_STATUS: <span class="text-indigo-400 font-bold">FLOWING</span></span>
+            <span>•</span>
+            <span>ACTIVE_NODE: <span id="wf-active-node-idx" class="text-white font-bold">01 / 09</span></span>
+            <span>•</span>
+            <span>LATENCY: <span class="text-emerald-400 font-bold">4.2ms</span></span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SVG PIPELINE CONNECTOR -->
+      <div class="connector-container relative w-full flex justify-center pointer-events-none h-[150px]">
+        <svg class="w-10 h-full overflow-visible" viewBox="0 0 40 150" fill="none">
+          <path d="M20,0 L20,150" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round" class="opacity-20"></path>
+          <path d="M20,0 L20,150" stroke="url(#connector-grad-3)" stroke-width="2.5" stroke-linecap="round" class="opacity-75"></path>
+          <circle class="energy-pulse" cx="20" cy="0" r="4.5" fill="#38bdf8" style="filter: drop-shadow(0 0 8px #38bdf8)"></circle>
+          <defs>
+            <linearGradient id="connector-grad-3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c084fc"></stop>
+              <stop offset="50%" stop-color="#3b82f6"></stop>
+              <stop offset="100%" stop-color="#22d3ee"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- SECTION 5: WEB SHOWCASE (h-[220vh]) -->
+      <section id="webdev" class="relative h-[220vh] w-full bg-[#030303] py-24 px-6">
+        <div class="sticky top-0 h-screen w-full flex flex-col justify-center items-center overflow-hidden">
+          
+          <div class="text-center max-w-xl mb-12 relative z-10">
+            <h2 class="text-sm font-mono tracking-widest text-indigo-400 uppercase mb-3">Self-Assembling Interfaces</h2>
+            <h3 class="text-3xl md:text-5xl font-heading font-extrabold text-white leading-tight">
+              Design Reacting to <span class="bg-gradient-to-r from-pink-400 to-indigo-400 bg-clip-text text-transparent">Scroll Physics</span>
+            </h3>
+          </div>
+
+          <div class="relative w-full max-w-5xl flex flex-col lg:flex-row gap-8 items-center justify-center min-h-[60vh] lg:h-[60vh] py-6">
+            
+            <!-- Left Info List -->
+            <div class="w-full lg:w-[350px] flex flex-col gap-4">
+              <!-- Stage 1 -->
+              <div id="assembly-card-1" class="assembly-indicator-card p-4 rounded-2xl border border-white/5 opacity-20 transition-all duration-300">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-sm font-bold text-slate-600 ind-num">01</span>
+                  <h4 class="text-sm font-heading font-bold text-slate-600 ind-title">Interactive Wireframes</h4>
+                </div>
+                <p class="text-[11px] text-slate-500 font-light mt-1.5 leading-relaxed pl-7">Skeletal schematics defining core interaction points.</p>
+              </div>
+
+              <!-- Stage 2 -->
+              <div id="assembly-card-2" class="assembly-indicator-card p-4 rounded-2xl border border-white/5 opacity-20 transition-all duration-300">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-sm font-bold text-slate-600 ind-num">02</span>
+                  <h4 class="text-sm font-heading font-bold text-slate-600 ind-title">Component Injection</h4>
+                </div>
+                <p class="text-[11px] text-slate-500 font-light mt-1.5 leading-relaxed pl-7">Modular components and layout assets drop into place.</p>
+              </div>
+
+              <!-- Stage 3 -->
+              <div id="assembly-card-3" class="assembly-indicator-card p-4 rounded-2xl border border-white/5 opacity-20 transition-all duration-300">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-sm font-bold text-slate-600 ind-num">03</span>
+                  <h4 class="text-sm font-heading font-bold text-slate-600 ind-title">Layout Construction</h4>
+                </div>
+                <p class="text-[11px] text-slate-500 font-light mt-1.5 leading-relaxed pl-7">Typographic weights, grid systems, and spacing align.</p>
+              </div>
+
+              <!-- Stage 4 -->
+              <div id="assembly-card-4" class="assembly-indicator-card p-4 rounded-2xl border border-white/5 opacity-20 transition-all duration-300">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-sm font-bold text-slate-600 ind-num">04</span>
+                  <h4 class="text-sm font-heading font-bold text-slate-600 ind-title">Luxury Aesthetics</h4>
+                </div>
+                <p class="text-[11px] text-slate-500 font-light mt-1.5 leading-relaxed pl-7">Glass filters, glow layers, and animations activate.</p>
+              </div>
+            </div>
+
+            <!-- Right Visual Mockup -->
+            <div class="flex-1 w-full h-full relative flex justify-center items-center">
+              <div id="mock-backdrop-glow" class="absolute w-[60%] h-[60%] bg-indigo-500/10 rounded-full blur-[80px] opacity-0 transition-opacity duration-700 pointer-events-none"></div>
+
+              <!-- Main Dashboard Mockup -->
+              <div id="mock-dashboard" class="w-full max-w-xl rounded-2xl border border-slate-800 bg-transparent h-[360px] transition-all duration-500 overflow-hidden flex flex-col">
+                
+                <!-- Browser Header -->
+                <div id="mock-dash-header" class="px-4 py-3 border-b border-slate-800 flex items-center justify-between transition-colors">
+                  <div class="flex items-center gap-2">
+                    <div class="w-2.5 h-2.5 rounded-full bg-slate-800"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-slate-800"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-slate-800"></div>
+                  </div>
+                  <div id="mock-dash-titlebar" class="w-36 h-3 rounded-full bg-slate-800 transition-all"></div>
+                  <div id="mock-dash-action" class="w-6 h-6 rounded bg-slate-800 transition-all flex items-center justify-center">
+                    <i data-lucide="eye" class="w-3.5 h-3.5 text-indigo-400 hidden"></i>
+                  </div>
+                </div>
+
+                <!-- Browser Body -->
+                <div class="flex-1 p-5 flex gap-4 overflow-hidden">
+                  
+                  <!-- Sidebar -->
+                  <div id="mock-dash-sidebar" class="w-28 border-r border-slate-800 pr-3 flex flex-col gap-2.5 transition-colors">
+                    <div class="h-6 rounded border border-slate-800 flex items-center gap-2 px-1.5 transition-all sb-item">
+                      <div class="w-3.5 h-3.5 rounded-sm bg-slate-800 sb-icon"></div>
+                      <div class="h-2 rounded-full flex-1 bg-slate-800 sb-text"></div>
+                    </div>
+                    <div class="h-6 rounded border border-slate-800 flex items-center gap-2 px-1.5 transition-all sb-item">
+                      <div class="w-3.5 h-3.5 rounded-sm bg-slate-800 sb-icon"></div>
+                      <div class="h-2 rounded-full flex-1 bg-slate-800 sb-text"></div>
+                    </div>
+                    <div class="h-6 rounded border border-slate-800 flex items-center gap-2 px-1.5 transition-all sb-item">
+                      <div class="w-3.5 h-3.5 rounded-sm bg-slate-800 sb-icon"></div>
+                      <div class="h-2 rounded-full flex-1 bg-slate-800 sb-text"></div>
+                    </div>
+                  </div>
+
+                  <!-- Dashboard Content -->
+                  <div class="flex-1 flex flex-col gap-4 overflow-hidden">
+                    
+                    <!-- Banner -->
+                    <div id="mock-dash-banner" class="p-4 rounded-xl border border-slate-800 bg-transparent flex justify-between items-center transition-all">
+                      <div class="flex flex-col gap-2">
+                        <div class="h-3 rounded-full w-24 bg-slate-800 banner-t"></div>
+                        <div class="h-2 rounded-full w-36 bg-slate-800 banner-s"></div>
+                      </div>
+                      <div class="w-8 h-8 rounded-full bg-cyan-400/10 items-center justify-center hidden banner-icon">
+                        <i data-lucide="zap" class="w-4 h-4 text-cyan-400 animate-pulse"></i>
+                      </div>
+                    </div>
+
+                    <!-- Cards -->
+                    <div class="grid grid-cols-2 gap-4 flex-1">
+                      
+                      <!-- Chart Card -->
+                      <div id="mock-dash-card1" class="p-4 rounded-xl border border-slate-800 bg-transparent flex flex-col justify-between transition-all">
+                        <div class="h-2.5 rounded-full w-12 bg-slate-800 card-t"></div>
+                        <div class="card-chart-content flex gap-2 items-end h-16 pt-2">
+                          <div class="h-10 w-full border border-dashed border-slate-800 rounded flex items-center justify-center font-mono text-[9px] text-slate-800 placeholder-box">[CHART_GRID]</div>
+                        </div>
+                      </div>
+
+                      <!-- Stats Card -->
+                      <div id="mock-dash-card2" class="p-4 rounded-xl border border-slate-800 bg-transparent flex flex-col justify-between transition-all">
+                        <div class="h-2.5 rounded-full w-16 bg-slate-800 card-t"></div>
+                        <div class="card-stats-content flex flex-col gap-1.5 mt-2">
+                          <div class="h-10 w-full border border-dashed border-slate-800 rounded flex items-center justify-center font-mono text-[9px] text-slate-800 placeholder-box">[METRIC_BLOK]</div>
+                        </div>
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SVG PIPELINE CONNECTOR -->
+      <div class="connector-container relative w-full flex justify-center pointer-events-none h-[150px]">
+        <svg class="w-10 h-full overflow-visible" viewBox="0 0 40 150" fill="none">
+          <path d="M20,0 L20,150" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round" class="opacity-20"></path>
+          <path d="M20,0 L20,150" stroke="url(#connector-grad-4)" stroke-width="2.5" stroke-linecap="round" class="opacity-75"></path>
+          <circle class="energy-pulse" cx="20" cy="0" r="4.5" fill="#38bdf8" style="filter: drop-shadow(0 0 8px #38bdf8)"></circle>
+          <defs>
+            <linearGradient id="connector-grad-4" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c084fc"></stop>
+              <stop offset="50%" stop-color="#3b82f6"></stop>
+              <stop offset="100%" stop-color="#22d3ee"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- SECTION 6: APP SHOWCASE (h-[220vh]) -->
+      <section id="appdev" class="relative h-[220vh] w-full bg-[#030303] py-24 px-6">
+        <div class="sticky top-0 h-screen w-full flex flex-col justify-center items-center overflow-hidden">
+          
+          <div class="text-center max-w-xl mb-12 relative z-10">
+            <h2 class="text-sm font-mono tracking-widest text-indigo-400 uppercase mb-3">Immersive Mobile Engineering</h2>
+            <h3 class="text-3xl md:text-5xl font-heading font-extrabold text-white leading-tight">
+              High-Fidelity <span class="bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">Mobile Interactions</span>
+            </h3>
+          </div>
+
+          <div class="relative w-full max-w-5xl flex flex-col lg:flex-row items-center justify-center gap-12 min-h-[60vh] lg:h-[60vh] py-6">
+            
+            <!-- Left Info List -->
+            <div class="hidden lg:flex flex-col gap-6 w-[340px]">
+              <div id="app-card-0" class="p-5 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 transition-all duration-300">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="bell" class="w-4 h-4 text-cyan-400"></i>
+                  <span class="text-xs font-bold text-white font-heading">01 / Dynamic Push Engine</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed font-light">Contextual notification streams pop and expand based on system triggers.</p>
+              </div>
+
+              <div id="app-card-1" class="p-5 rounded-2xl border border-white/5 opacity-40 transition-all duration-300">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-indigo-400"></i>
+                  <span class="text-xs font-bold text-white font-heading">02 / Geospatial Routing</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed font-light">Autonomous vector tracing plots tracking logistics in real time.</p>
+              </div>
+
+              <div id="app-card-2" class="p-5 rounded-2xl border border-white/5 opacity-40 transition-all duration-300">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="credit-card" class="w-4 h-4 text-purple-400"></i>
+                  <span class="text-xs font-bold text-white font-heading">03 / Biometric Checkout</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed font-light">Expanding credential wallets with integrated blockchain ledgers.</p>
+              </div>
+            </div>
+
+            <!-- Phone Frame -->
+            <div class="relative">
+              <div id="phone-shell" style="transform: perspective(1200px) rotateY(-15deg) rotateX(8deg) scale(1.02); transition: transform 0.4s ease-out;" class="w-[280px] h-[550px] rounded-[48px] border-[6px] border-slate-700 bg-black shadow-[0_30px_70px_-15px_rgba(14,165,233,0.25)] overflow-hidden relative p-[6px] transition-all duration-300 hover:border-indigo-500">
+                
+                <!-- Hover Agent HUD Overlay -->
+                <div id="phone-hover-hud" class="absolute inset-[6px] rounded-[40px] bg-black/95 backdrop-blur-md border border-indigo-500/20 z-20 flex flex-col justify-between p-6 opacity-0 pointer-events-none transition-all duration-300">
+                  <div>
+                    <div class="flex items-center gap-2 mb-4">
+                      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                      <span class="text-[10px] font-mono text-emerald-400 uppercase tracking-widest">Cognitive Agents Active</span>
+                    </div>
+                    <h5 class="text-sm font-heading font-extrabold text-white mb-6 border-b border-white/5 pb-2">Autonomous Operations</h5>
+                    
+                    <div class="flex flex-col gap-3 font-mono text-[9px] text-slate-400">
+                      <div class="flex items-start gap-2">
+                        <span class="text-cyan-400">[AGENT_01]:</span>
+                        <span>Quarantined security threat at node #483</span>
+                      </div>
+                      <div class="flex items-start gap-2">
+                        <span class="text-indigo-400">[AGENT_02]:</span>
+                        <span>Routing geospatial traffic dynamically</span>
+                      </div>
+                      <div class="flex items-start gap-2">
+                        <span class="text-purple-400">[AGENT_03]:</span>
+                        <span>Compiling smart contracts & billing logs</span>
+                      </div>
+                      <div class="flex items-start gap-2 text-emerald-400 animate-pulse">
+                        <span>[FLOW]:</span>
+                        <span>All operations running at 98.4% efficiency</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="border-t border-white/5 pt-4 text-center">
+                    <span class="text-[8px] font-mono text-slate-600">HOVER_STATE_ACTIVE // AGENT_LEAD_SYNC</span>
+                  </div>
+                </div>
+                
+                <!-- Dynamic Island -->
+                <div id="phone-dynamic-island" class="absolute top-3.5 left-1/2 -translate-x-1/2 w-28 h-6 rounded-full bg-black z-30 flex items-center justify-center overflow-hidden transition-all duration-300"></div>
+
+                <!-- Screen Viewport -->
+                <div class="w-full h-full rounded-[40px] overflow-hidden relative bg-[#050507] z-10 flex">
+                  <div id="phone-screen-slider" class="h-full flex transition-transform duration-500 ease-out" style="width: 300%; transform: translateX(0%);">
+                    
+                    <!-- SCREEN 1: Analytics -->
+                    <div class="w-[268px] h-full flex flex-col p-5 pt-12 text-white flex-shrink-0">
+                      <span class="text-[10px] font-mono text-cyan-400 font-semibold uppercase">Security Cloud</span>
+                      <h4 class="text-base font-heading font-extrabold mt-1">Cognitive Hub</h4>
+
+                      <div id="phone-notif" class="mt-4 p-3 rounded-xl border border-cyan-500/20 bg-cyan-500/10 backdrop-blur-md flex items-start gap-2.5 opacity-0 transform -translate-y-4 transition-all duration-500">
+                        <i data-lucide="bell" class="w-3.5 h-3.5 text-cyan-400 mt-0.5"></i>
+                        <div class="flex flex-col">
+                          <span class="text-[9px] font-bold">Threat Detected</span>
+                          <span class="text-[8px] text-slate-400 mt-0.5">AI agent successfully quarantined node #483.</span>
+                        </div>
+                      </div>
+
+                      <div class="mt-8 flex justify-center">
+                        <div class="relative w-28 h-28 rounded-full border border-white/5 flex items-center justify-center bg-white/[0.01]">
+                          <div class="flex flex-col items-center">
+                            <span class="text-xl font-heading font-extrabold">98.4%</span>
+                            <span class="text-[7px] text-slate-500 font-mono">FLOW_HEALTH</span>
+                          </div>
+                          <svg class="absolute inset-0 w-full h-full -rotate-90">
+                            <circle id="phone-chart-ring" cx="56" cy="56" r="48" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="301" stroke-dashoffset="301" class="transition-all duration-500"></circle>
+                          </svg>
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-2 gap-2.5 mt-8">
+                        <div class="p-3 border border-white/5 bg-white/[0.01] rounded-xl flex flex-col">
+                          <span class="text-[8px] text-slate-500">REQUESTS</span>
+                          <span class="text-sm font-bold mt-1">48.2k/s</span>
+                        </div>
+                        <div class="p-3 border border-white/5 bg-white/[0.01] rounded-xl flex flex-col">
+                          <span class="text-[8px] text-slate-500">SAVED_HRS</span>
+                          <span class="text-sm font-bold mt-1">8,340h</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- SCREEN 2: Maps -->
+                    <div class="w-[268px] h-full flex flex-col p-5 pt-12 text-white flex-shrink-0 relative overflow-hidden">
+                      <span class="text-[10px] font-mono text-indigo-400 font-semibold uppercase">Global Logistics</span>
+                      <h4 class="text-base font-heading font-extrabold mt-1">Vector Routing</h4>
+
+                      <div class="mt-6 border border-white/10 rounded-2xl bg-slate-900/30 flex-1 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:16px_16px]"></div>
+                        
+                        <div id="phone-map-pin1" class="absolute top-1/4 left-1/3 opacity-0 transition-all duration-300">
+                          <i data-lucide="map-pin" class="w-5 h-5 text-indigo-400 filter drop-shadow-[0_0_6px_#818cf8]"></i>
+                        </div>
+                        <div id="phone-map-pin2" class="absolute bottom-1/3 right-1/4 opacity-0 transition-all duration-300">
+                          <i data-lucide="map-pin" class="w-5 h-5 text-cyan-400 filter drop-shadow-[0_0_6px_#22d3ee]"></i>
+                        </div>
+
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 200 300">
+                          <path id="phone-map-route" d="M 66,75 Q 120,120 150,200" fill="none" stroke="#818cf8" stroke-width="2" stroke-dasharray="100" stroke-dashoffset="100" class="transition-all duration-500"></path>
+                        </svg>
+                      </div>
+                    </div>
+
+                    <!-- SCREEN 3: Wallet -->
+                    <div class="w-[268px] h-full flex flex-col p-5 pt-12 text-white flex-shrink-0">
+                      <span class="text-[10px] font-mono text-purple-400 font-semibold uppercase">System Checkout</span>
+                      <h4 class="text-base font-heading font-extrabold mt-1">Aether Ledger</h4>
+
+                      <div class="mt-8 relative h-32 w-full rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-700 p-4 overflow-hidden shadow-2xl">
+                        <div class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+                          <i data-lucide="shield-check" class="w-4 h-4 text-purple-200"></i>
+                        </div>
+                        <div class="flex flex-col h-full justify-between pt-4">
+                          <div class="flex flex-col gap-1">
+                            <span class="text-[8px] text-purple-200 font-mono">WALLET_ID</span>
+                            <span class="text-xs font-mono font-bold tracking-widest">•••• •••• •••• 8439</span>
+                          </div>
+                          <div class="flex justify-between items-center text-xs">
+                            <span>AETHERIA CORE</span>
+                            <span class="font-bold">$42.8M</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="flex flex-col gap-2.5 mt-6">
+                        <div class="p-3 border border-white/5 bg-white/[0.01] rounded-xl flex justify-between items-center">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="text-[9px] font-semibold">API Ingestion fee</span>
+                            <span class="text-[7px] font-mono text-amber-400">PENDING</span>
+                          </div>
+                          <span class="text-xs font-bold font-mono">-$242.04</span>
+                        </div>
+                        <div class="p-3 border border-white/5 bg-white/[0.01] rounded-xl flex justify-between items-center">
+                          <div class="flex flex-col gap-0.5">
+                            <span class="text-[9px] font-semibold">GPU Cluster Compute</span>
+                            <span class="text-[7px] font-mono text-emerald-400">RESOLVED</span>
+                          </div>
+                          <span class="text-xs font-bold font-mono">-$1,894.20</span>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Phone backdrops -->
+              <div id="phone-glow-0" class="absolute -inset-4 bg-cyan-500/10 rounded-[64px] blur-2xl -z-10 transition-opacity duration-300"></div>
+              <div id="phone-glow-1" class="absolute -inset-4 bg-indigo-500/10 rounded-[64px] blur-2xl -z-10 transition-opacity duration-300 opacity-0"></div>
+              <div id="phone-glow-2" class="absolute -inset-4 bg-purple-500/10 rounded-[64px] blur-2xl -z-10 transition-opacity duration-300 opacity-0"></div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SVG PIPELINE CONNECTOR -->
+      <div class="connector-container relative w-full flex justify-center pointer-events-none h-[150px]">
+        <svg class="w-10 h-full overflow-visible" viewBox="0 0 40 150" fill="none">
+          <path d="M20,0 L20,150" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round" class="opacity-20"></path>
+          <path d="M20,0 L20,150" stroke="url(#connector-grad-5)" stroke-width="2.5" stroke-linecap="round" class="opacity-75"></path>
+          <circle class="energy-pulse" cx="20" cy="0" r="4.5" fill="#38bdf8" style="filter: drop-shadow(0 0 8px #38bdf8)"></circle>
+          <defs>
+            <linearGradient id="connector-grad-5" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c084fc"></stop>
+              <stop offset="50%" stop-color="#3b82f6"></stop>
+              <stop offset="100%" stop-color="#22d3ee"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- SECTION 7: PORTFOLIO -->
+      <section id="portfolio" class="relative min-h-screen py-24 px-6 max-w-7xl mx-auto flex flex-col justify-center">
+        <div class="text-center md:text-left mb-16 max-w-2xl">
+          <h2 class="text-sm font-mono tracking-widest text-indigo-400 uppercase mb-4">Case Log</h2>
+          <h3 class="text-3xl md:text-5xl font-heading font-extrabold text-white leading-tight">
+            Systems We Have <span class="bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">Deployed to Production</span>
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          <!-- Project 1 -->
+          <div class="tilt-card relative group cursor-default h-[460px] rounded-[24px] border border-white/5 bg-[#09090b]/80 backdrop-blur-xl transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-2xl" data-pidx="0">
+            <div class="card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style="background: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), rgba(129,140,248,0.1), transparent)"></div>
+            <div class="px-4 py-3 border-b border-white/5 bg-black/30 flex items-center justify-between">
+              <div class="flex gap-1.5 items-center">
+                <div class="w-2.5 h-2.5 rounded-full bg-rose-500/40"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-amber-500/40"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/40"></div>
+              </div>
+              <span class="text-[9px] font-mono text-slate-500 truncate max-w-[130px]">https://aether.agency/analytics</span>
+              <div class="w-4 h-4 rounded-full flex items-center justify-center bg-white/5">
+                <i data-lucide="terminal" class="w-2.5 h-2.5 text-indigo-400"></i>
+              </div>
+            </div>
+            <div class="flex-1 p-6 relative flex flex-col justify-center items-center overflow-hidden">
+              <div class="w-32 h-32 rounded-full bg-gradient-to-tr from-blue-600/30 to-indigo-600/30 filter blur-xl opacity-30 absolute pointer-events-none transition-transform duration-700 group-hover:scale-125"></div>
+              <div class="relative z-10 flex flex-col items-center text-center">
+                <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 mb-4 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3">
+                  <i data-lucide="bar-chart" class="w-8 h-8 text-indigo-400"></i>
+                </div>
+                <h4 class="text-xl font-heading font-extrabold text-white mb-2">Aether Analytics</h4>
+                <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 border border-emerald-500/20 rounded-md">+380% Operational Efficiency</span>
+              </div>
+            </div>
+            <!-- Slider Overlay -->
+            <div class="portfolio-overlay absolute bottom-0 left-0 right-0 border-t border-indigo-500/20 bg-black/95 backdrop-blur-md p-6 flex flex-col justify-between translate-y-full transition-transform duration-300 z-20 h-[240px] group-hover:translate-y-0">
+              <div class="flex flex-col gap-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-[10px] font-mono text-slate-500 uppercase font-bold tracking-wider">Parameters</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-indigo-400 animate-pulse"></i>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <span class="text-[10px] text-slate-400 font-bold uppercase font-heading">Solutions Provided</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="text-[9px] bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 font-semibold px-2 py-0.5 rounded-full">Agentic Pipelines</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1.5 mt-2">
+                  <span class="text-[10px] text-slate-400 font-bold uppercase font-heading">Tech Stack</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="text-[9px] bg-white/5 border border-white/5 text-slate-300 px-2 py-0.5 rounded-md">Next.js</span>
+                    <span class="text-[9px] bg-white/5 border border-white/5 text-slate-300 px-2 py-0.5 rounded-md">FastAPI</span>
+                  </div>
+                </div>
+              </div>
+              <div class="border-t border-white/5 pt-4">
+                <button class="magnetic-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5">
+                  <span>Explore System</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="tilt-card relative group cursor-default h-[460px] rounded-[24px] border border-white/5 bg-[#09090b]/80 backdrop-blur-xl transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-2xl" data-pidx="1">
+            <div class="card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style="background: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), rgba(129,140,248,0.1), transparent)"></div>
+            <div class="px-4 py-3 border-b border-white/5 bg-black/30 flex items-center justify-between">
+              <div class="flex gap-1.5 items-center">
+                <div class="w-2.5 h-2.5 rounded-full bg-rose-500/40"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-amber-500/40"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/40"></div>
+              </div>
+              <span class="text-[9px] font-mono text-slate-500 truncate max-w-[130px]">https://aether.agency/quant</span>
+              <div class="w-4 h-4 rounded-full flex items-center justify-center bg-white/5">
+                <i data-lucide="terminal" class="w-2.5 h-2.5 text-indigo-400"></i>
+              </div>
+            </div>
+            <div class="flex-1 p-6 relative flex flex-col justify-center items-center overflow-hidden">
+              <div class="w-32 h-32 rounded-full bg-gradient-to-tr from-purple-600/30 to-indigo-600/30 filter blur-xl opacity-30 absolute pointer-events-none transition-transform duration-700 group-hover:scale-125"></div>
+              <div class="relative z-10 flex flex-col items-center text-center">
+                <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 mb-4 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3">
+                  <i data-lucide="hard-drive" class="w-8 h-8 text-indigo-400"></i>
+                </div>
+                <h4 class="text-xl font-heading font-extrabold text-white mb-2">Quant Ledger</h4>
+                <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 border border-emerald-500/20 rounded-md">2.4ms Core Latency Achieved</span>
+              </div>
+            </div>
+            <!-- Slider Overlay -->
+            <div class="portfolio-overlay absolute bottom-0 left-0 right-0 border-t border-indigo-500/20 bg-black/95 backdrop-blur-md p-6 flex flex-col justify-between translate-y-full transition-transform duration-300 z-20 h-[240px] group-hover:translate-y-0">
+              <div class="flex flex-col gap-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-[10px] font-mono text-slate-500 uppercase font-bold tracking-wider">Parameters</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-indigo-400 animate-pulse"></i>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <span class="text-[10px] text-slate-400 font-bold uppercase font-heading">Solutions Provided</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="text-[9px] bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 font-semibold px-2 py-0.5 rounded-full">Algorithmic Database</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1.5 mt-2">
+                  <span class="text-[10px] text-slate-400 font-bold uppercase font-heading">Tech Stack</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="text-[9px] bg-white/5 border border-white/5 text-slate-300 px-2 py-0.5 rounded-md">Rust</span>
+                    <span class="text-[9px] bg-white/5 border border-white/5 text-slate-300 px-2 py-0.5 rounded-md">Spanner</span>
+                  </div>
+                </div>
+              </div>
+              <div class="border-t border-white/5 pt-4">
+                <button class="magnetic-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5">
+                  <span>Explore System</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="tilt-card relative group cursor-default h-[460px] rounded-[24px] border border-white/5 bg-[#09090b]/80 backdrop-blur-xl transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-2xl" data-pidx="2">
+            <div class="card-glow absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style="background: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), rgba(129,140,248,0.1), transparent)"></div>
+            <div class="px-4 py-3 border-b border-white/5 bg-black/30 flex items-center justify-between">
+              <div class="flex gap-1.5 items-center">
+                <div class="w-2.5 h-2.5 rounded-full bg-rose-500/40"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-amber-500/40"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/40"></div>
+              </div>
+              <span class="text-[9px] font-mono text-slate-500 truncate max-w-[130px]">https://aether.agency/nexus</span>
+              <div class="w-4 h-4 rounded-full flex items-center justify-center bg-white/5">
+                <i data-lucide="terminal" class="w-2.5 h-2.5 text-indigo-400"></i>
+              </div>
+            </div>
+            <div class="flex-1 p-6 relative flex flex-col justify-center items-center overflow-hidden">
+              <div class="w-32 h-32 rounded-full bg-gradient-to-tr from-pink-600/30 to-rose-600/30 filter blur-xl opacity-30 absolute pointer-events-none transition-transform duration-700 group-hover:scale-125"></div>
+              <div class="relative z-10 flex flex-col items-center text-center">
+                <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 mb-4 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3">
+                  <i data-lucide="cpu" class="w-8 h-8 text-indigo-400"></i>
+                </div>
+                <h4 class="text-xl font-heading font-extrabold text-white mb-2">Nexus CRM</h4>
+                <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 border border-emerald-500/20 rounded-md">82% Sales Conversion Boost</span>
+              </div>
+            </div>
+            <!-- Slider Overlay -->
+            <div class="portfolio-overlay absolute bottom-0 left-0 right-0 border-t border-indigo-500/20 bg-black/95 backdrop-blur-md p-6 flex flex-col justify-between translate-y-full transition-transform duration-300 z-20 h-[240px] group-hover:translate-y-0">
+              <div class="flex flex-col gap-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-[10px] font-mono text-slate-500 uppercase font-bold tracking-wider">Parameters</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-indigo-400 animate-pulse"></i>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <span class="text-[10px] text-slate-400 font-bold uppercase font-heading">Solutions Provided</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="text-[9px] bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 font-semibold px-2 py-0.5 rounded-full">Decision Automations</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1.5 mt-2">
+                  <span class="text-[10px] text-slate-400 font-bold uppercase font-heading">Tech Stack</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="text-[9px] bg-white/5 border border-white/5 text-slate-300 px-2 py-0.5 rounded-md">React Native</span>
+                    <span class="text-[9px] bg-white/5 border border-white/5 text-slate-300 px-2 py-0.5 rounded-md">GPT-4o</span>
+                  </div>
+                </div>
+              </div>
+              <div class="border-t border-white/5 pt-4">
+                <button class="magnetic-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5">
+                  <span>Explore System</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SVG PIPELINE CONNECTOR -->
+      <div class="connector-container relative w-full flex justify-center pointer-events-none h-[150px]">
+        <svg class="w-10 h-full overflow-visible" viewBox="0 0 40 150" fill="none">
+          <path d="M20,0 L20,150" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round" class="opacity-20"></path>
+          <path d="M20,0 L20,150" stroke="url(#connector-grad-6)" stroke-width="2.5" stroke-linecap="round" class="opacity-75"></path>
+          <circle class="energy-pulse" cx="20" cy="0" r="4.5" fill="#38bdf8" style="filter: drop-shadow(0 0 8px #38bdf8)"></circle>
+          <defs>
+            <linearGradient id="connector-grad-6" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c084fc"></stop>
+              <stop offset="50%" stop-color="#3b82f6"></stop>
+              <stop offset="100%" stop-color="#22d3ee"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- SECTION 8: PROCESS (h-[200vh]) -->
+      <section id="process" class="relative h-[200vh] w-full bg-[#030303] py-24 px-6">
+        <div class="sticky top-0 h-screen w-full flex flex-col justify-center items-center overflow-hidden">
+          
+          <div class="text-center max-w-xl mb-12 relative z-10">
+            <h2 class="text-sm font-mono tracking-widest text-indigo-400 uppercase mb-3">Deployment Protocol</h2>
+            <h3 class="text-3xl md:text-5xl font-heading font-extrabold text-white leading-tight">
+              Our Orchestrated <span class="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">Development Path</span>
+            </h3>
+          </div>
+
+          <div class="relative w-full max-w-4xl min-h-[60vh] lg:h-[60vh] flex flex-col md:flex-row justify-center items-center gap-8 py-6">
+            
+            <!-- Left Steps List -->
+            <div id="process-steps-list" class="flex-1 flex flex-col gap-3.5 max-h-[50vh] overflow-y-auto pr-4 scrollbar-thin">
+              
+              <!-- Step 1 -->
+              <div class="p-4 rounded-2xl border border-white/5 opacity-20 transition-all duration-300 flex items-start gap-4 process-step-card" data-sidx="0">
+                <span class="font-mono text-xs font-bold mt-1 text-slate-600 s-num">01</span>
+                <div class="p-2 rounded-lg border bg-white/5 border-white/5 text-slate-600 s-icon"><i data-lucide="target" class="w-4 h-4"></i></div>
+                <div class="flex flex-col">
+                  <h4 class="text-sm font-heading font-bold text-slate-600 s-title">Discovery & Audit</h4>
+                  <p class="text-[11px] text-slate-500 font-light mt-1 leading-relaxed">Analyzing current infrastructure bottlenecks and cognitive flow opportunities.</p>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="p-4 rounded-2xl border border-white/5 opacity-20 transition-all duration-300 flex items-start gap-4 process-step-card" data-sidx="1">
+                <span class="font-mono text-xs font-bold mt-1 text-slate-600 s-num">02</span>
+                <div class="p-2 rounded-lg border bg-white/5 border-white/5 text-slate-600 s-icon"><i data-lucide="compass" class="w-4 h-4"></i></div>
+                <div class="flex flex-col">
+                  <h4 class="text-sm font-heading font-bold text-slate-600 s-title">Strategy Architecture</h4>
+                  <p class="text-[11px] text-slate-500 font-light mt-1 leading-relaxed">Drafting structured system blueprints, dataset layouts, and integration grids.</p>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="p-4 rounded-2xl border border-white/5 opacity-20 transition-all duration-300 flex items-start gap-4 process-step-card" data-sidx="2">
+                <span class="font-mono text-xs font-bold mt-1 text-slate-600 s-num">03</span>
+                <div class="p-2 rounded-lg border bg-white/5 border-white/5 text-slate-600 s-icon"><i data-lucide="layout" class="w-4 h-4"></i></div>
+                <div class="flex flex-col">
+                  <h4 class="text-sm font-heading font-bold text-slate-600 s-title">Interface Design</h4>
+                  <p class="text-[11px] text-slate-500 font-light mt-1 leading-relaxed">Crafting luxury, glassmorphic layout mockups with integrated micro-motions.</p>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="p-4 rounded-2xl border border-white/5 opacity-20 transition-all duration-300 flex items-start gap-4 process-step-card" data-sidx="3">
+                <span class="font-mono text-xs font-bold mt-1 text-slate-600 s-num">04</span>
+                <div class="p-2 rounded-lg border bg-white/5 border-white/5 text-slate-600 s-icon"><i data-lucide="cpu" class="w-4 h-4"></i></div>
+                <div class="flex flex-col">
+                  <h4 class="text-sm font-heading font-bold text-slate-600 s-title">Fullstack Dev</h4>
+                  <p class="text-[11px] text-slate-500 font-light mt-1 leading-relaxed">Developing clean React, Next.js, and GSAP solutions powered by hardware acceleration.</p>
+                </div>
+              </div>
+
+              <!-- Step 5 -->
+              <div class="p-4 rounded-2xl border border-white/5 opacity-20 transition-all duration-300 flex items-start gap-4 process-step-card" data-sidx="4">
+                <span class="font-mono text-xs font-bold mt-1 text-slate-600 s-num">05</span>
+                <div class="p-2 rounded-lg border bg-white/5 border-white/5 text-slate-600 s-icon"><i data-lucide="cpu" class="w-4 h-4"></i></div>
+                <div class="flex flex-col">
+                  <h4 class="text-sm font-heading font-bold text-slate-600 s-title">AI Orchestration</h4>
+                  <p class="text-[11px] text-slate-500 font-light mt-1 leading-relaxed">Injecting agentic networks, cognitive LLM nodes, and custom vector databases.</p>
+                </div>
+              </div>
+
+              <!-- Step 6 -->
+              <div class="p-4 rounded-2xl border border-white/5 opacity-20 transition-all duration-300 flex items-start gap-4 process-step-card" data-sidx="5">
+                <span class="font-mono text-xs font-bold mt-1 text-slate-600 s-num">06</span>
+                <div class="p-2 rounded-lg border bg-white/5 border-white/5 text-slate-600 s-icon"><i data-lucide="activity" class="w-4 h-4"></i></div>
+                <div class="flex flex-col">
+                  <h4 class="text-sm font-heading font-bold text-slate-600 s-title">System Validation</h4>
+                  <p class="text-[11px] text-slate-500 font-light mt-1 leading-relaxed">Stress testing latency loops, webhook integrity, and security endpoints.</p>
+                </div>
+              </div>
+
+              <!-- Step 7 -->
+              <div class="p-4 rounded-2xl border border-white/5 opacity-20 transition-all duration-300 flex items-start gap-4 process-step-card" data-sidx="6">
+                <span class="font-mono text-xs font-bold mt-1 text-slate-600 s-num">07</span>
+                <div class="p-2 rounded-lg border bg-white/5 border-white/5 text-slate-600 s-icon"><i data-lucide="send" class="w-4 h-4"></i></div>
+                <div class="flex flex-col">
+                  <h4 class="text-sm font-heading font-bold text-slate-600 s-title">Launch & Handoff</h4>
+                  <p class="text-[11px] text-slate-500 font-light mt-1 leading-relaxed">Connecting endpoints to prod environments, executing final handshakes.</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right HUD Dashboard -->
+            <div class="flex-1 w-full flex justify-center items-center">
+              <div class="w-[320px] rounded-2xl border border-white/5 bg-[#09090b]/80 backdrop-blur-xl p-6 relative overflow-hidden shadow-2xl">
+                <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_50%,transparent_50%)] bg-[size:100%_4px] pointer-events-none"></div>
+                <div class="flex justify-between items-center border-b border-white/5 pb-3 mb-4 font-mono text-[9px] text-slate-500">
+                  <span>DEPLOYMENT_CONSOLE // PROTOCOL</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-ping"></span>
+                </div>
+
+                <div class="flex justify-center mb-6">
+                  <div class="relative w-24 h-24 rounded-full border border-dashed border-white/10 flex items-center justify-center">
+                    <div class="w-16 h-16 rounded-full border border-indigo-500/20 bg-indigo-500/5 flex items-center justify-center animate-[spin_8s_linear_infinite]">
+                      <div class="w-2 h-2 rounded-full bg-indigo-400 absolute top-0"></div>
+                    </div>
+                    <span id="hud-stage-num" class="text-xs font-mono text-indigo-400 font-bold uppercase z-10">STAGE_1</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2.5 font-mono text-[9px] text-slate-400">
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">SYSTEM STATE:</span>
+                    <span class="text-indigo-400 font-semibold">EXECUTING</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">CURRENT OPERATION:</span>
+                    <span id="hud-op-name" class="text-white font-semibold">DISCOVERY & AUDIT</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">SYNAPSE CODE:</span>
+                    <span id="hud-syn-code" class="text-cyan-400 font-semibold">AETH_PROTO_01</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">COMPLETION:</span>
+                    <span id="hud-completion-pct" class="text-emerald-400 font-semibold">14%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SVG PIPELINE CONNECTOR -->
+      <div class="connector-container relative w-full flex justify-center pointer-events-none h-[150px]">
+        <svg class="w-10 h-full overflow-visible" viewBox="0 0 40 150" fill="none">
+          <path d="M20,0 L20,150" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round" class="opacity-20"></path>
+          <path d="M20,0 L20,150" stroke="url(#connector-grad-7)" stroke-width="2.5" stroke-linecap="round" class="opacity-75"></path>
+          <circle class="energy-pulse" cx="20" cy="0" r="4.5" fill="#38bdf8" style="filter: drop-shadow(0 0 8px #38bdf8)"></circle>
+          <defs>
+            <linearGradient id="connector-grad-7" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c084fc"></stop>
+              <stop offset="50%" stop-color="#3b82f6"></stop>
+              <stop offset="100%" stop-color="#22d3ee"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- SECTION 9: STATS & TESTIMONIALS -->
+      <section class="relative min-h-screen py-24 px-6 max-w-7xl mx-auto flex flex-col justify-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Stats Left (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-8">
+            <div>
+              <h2 class="text-sm font-mono tracking-widest text-indigo-400 uppercase mb-4">Operations Metrics</h2>
+              <h3 class="text-3xl md:text-5xl font-heading font-extrabold text-white leading-tight">
+                Scale Deployed at <span class="bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">System Capacity</span>
+              </h3>
+            </div>
+
+            <div class="flex flex-col gap-6">
+              <!-- Stat 1 -->
+              <div class="p-6 rounded-2xl border border-white/5 bg-[#09090b]/80 backdrop-blur-xl relative overflow-hidden">
+                <div class="flex justify-between items-end mb-2">
+                  <span class="text-xs text-slate-500 font-mono">FLOW_AUTOMATION_ACCURACY</span>
+                  <span id="stat-num-1" class="text-2xl font-heading font-extrabold text-cyan-400">99.8%</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                  <div class="h-full bg-cyan-400 w-[99.8%]"></div>
+                </div>
+              </div>
+
+              <!-- Stat 2 -->
+              <div class="p-6 rounded-2xl border border-white/5 bg-[#09090b]/80 backdrop-blur-xl relative overflow-hidden">
+                <div class="flex justify-between items-end mb-2">
+                  <span class="text-xs text-slate-500 font-mono">COMPUTE_TASKS_SOLVED_DAILY</span>
+                  <span id="stat-num-2" class="text-2xl font-heading font-extrabold text-indigo-400">12.4M</span>
+                </div>
+                <div class="flex items-end gap-1 h-8 mt-2">
+                  <div class="flex-1 bg-indigo-500/20 rounded-t-sm h-[20%]"></div>
+                  <div class="flex-1 bg-indigo-500/20 rounded-t-sm h-[45%]"></div>
+                  <div class="flex-1 bg-indigo-500/20 rounded-t-sm h-[30%]"></div>
+                  <div class="flex-1 bg-indigo-500/20 rounded-t-sm h-[80%]"></div>
+                  <div class="flex-1 bg-indigo-500/20 rounded-t-sm h-[55%]"></div>
+                  <div class="flex-1 bg-indigo-500/20 rounded-t-sm h-[90%]"></div>
+                  <div class="flex-1 bg-indigo-500/20 rounded-t-sm h-[75%]"></div>
+                  <div class="flex-1 bg-indigo-500/20 rounded-t-sm h-[95%]"></div>
+                </div>
+              </div>
+
+              <!-- Stat 3 -->
+              <div class="p-6 rounded-2xl border border-white/5 bg-[#09090b]/80 backdrop-blur-xl relative overflow-hidden">
+                <div class="flex justify-between items-end">
+                  <span class="text-xs text-slate-500 font-mono">SECURE_AGENT_NODE_CLUSTERS</span>
+                  <span id="stat-num-3" class="text-2xl font-heading font-extrabold text-purple-400">450+</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonials Right (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-6 justify-center">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-mono tracking-widest text-slate-500 uppercase">Operational Handshake Reviews</span>
+              <div class="flex gap-2">
+                <button onclick="switchTestimonial(0)" id="t-dot-0" class="w-6 h-2.5 rounded-full bg-indigo-400 transition-all"></button>
+                <button onclick="switchTestimonial(1)" id="t-dot-1" class="w-2.5 h-2.5 rounded-full bg-slate-800 transition-all"></button>
+              </div>
+            </div>
+
+            <div class="tilt-card w-full">
+              <div class="relative rounded-3xl border border-indigo-500/20 bg-indigo-950/10 backdrop-blur-xl p-8 md:p-12 overflow-hidden shadow-glow h-[420px] flex flex-col justify-between">
+                <div class="absolute top-0 left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-indigo-500 to-transparent"></div>
+                
+                <!-- Quote watermark icon -->
+                <i data-lucide="quote" class="absolute top-8 right-8 w-24 h-24 text-indigo-500/5 rotate-12 pointer-events-none"></i>
+
+                <div>
+                  <div class="flex items-center gap-1 mb-8 border-b border-white/5 pb-6">
+                    <span class="text-[10px] font-mono text-slate-500 uppercase mr-3">Frequency Match</span>
+                    <!-- Wave bars -->
+                    <div class="w-0.5 bg-indigo-400/80 rounded-full animate-soundwave h-4" style="animation-delay: 0.1s"></div>
+                    <div class="w-0.5 bg-indigo-400/80 rounded-full animate-soundwave h-8" style="animation-delay: 0.2s"></div>
+                    <div class="w-0.5 bg-indigo-400/80 rounded-full animate-soundwave h-5" style="animation-delay: 0.3s"></div>
+                    <div class="w-0.5 bg-indigo-400/80 rounded-full animate-soundwave h-9" style="animation-delay: 0.4s"></div>
+                    <div class="w-0.5 bg-indigo-400/80 rounded-full animate-soundwave h-6" style="animation-delay: 0.5s"></div>
+                    <div class="w-0.5 bg-indigo-400/80 rounded-full animate-soundwave h-3" style="animation-delay: 0.6s"></div>
+                    <div class="w-0.5 bg-indigo-400/80 rounded-full animate-soundwave h-7" style="animation-delay: 0.7s"></div>
+                    <div class="w-0.5 bg-indigo-400/80 rounded-full animate-soundwave h-5" style="animation-delay: 0.8s"></div>
+                  </div>
+
+                  <p id="t-quote-text" class="text-lg md:text-xl font-light text-slate-200 leading-relaxed mb-8 relative z-10 italic">
+                    "Aetheria replaced our entire operations desk with an autonomous agentic mesh. Our conversion latency dropped to seconds and cost decreased by 80%."
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-4 border-t border-white/5 pt-6">
+                  <div id="t-avatar-box" class="w-12 h-12 rounded-full border border-indigo-500/30 bg-indigo-500/10 flex items-center justify-center font-heading font-bold text-indigo-400 relative">
+                    <span class="absolute inset-0 rounded-full bg-indigo-500/20 animate-ping"></span>
+                    <span id="t-avatar-txt">MV</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span id="t-name-txt" class="text-sm font-heading font-extrabold text-white">Marcus Vance</span>
+                    <span id="t-role-txt" class="text-xs text-indigo-400/80 font-mono mt-0.5">VP of Product, QuantCorp</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SVG PIPELINE CONNECTOR -->
+      <div class="connector-container relative w-full flex justify-center pointer-events-none h-[220px]">
+        <svg class="w-12 h-full overflow-visible" viewBox="0 0 40 220" fill="none">
+          <path d="M20,0 L20,220" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round" class="opacity-40"></path>
+          <path id="final-pipeline-path" d="M20,0 L20,220" stroke="url(#final-connector-grad)" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round" class="filter drop-shadow-[0_0_8px_rgba(99,102,241,0.5)]"></path>
+          <circle id="final-pipeline-pulse" cx="20" cy="0" r="5" fill="#a855f7" class="filter drop-shadow-[0_0_10px_#a855f7]"></circle>
+          <defs>
+            <linearGradient id="final-connector-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0ea5e9"></stop>
+              <stop offset="100%" stop-color="#a855f7"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- SECTION 10: CONTACT TERMINAL -->
+      <section id="contact" class="relative min-h-screen w-full bg-[#030303] pb-24 px-6 flex flex-col justify-center items-center">
+        <div id="contact-panel" class="w-full max-w-xl rounded-3xl border border-white/5 bg-[#09090b]/80 backdrop-blur-xl p-8 relative z-10 shadow-2xl">
+          
+          <div class="flex justify-between items-center border-b border-white/5 pb-4 mb-8">
+            <div class="flex items-center gap-2">
+              <i data-lucide="terminal" class="w-4 h-4 text-purple-400"></i>
+              <span class="font-mono text-xs text-slate-400 uppercase tracking-widest">Cognitive Dispatch Terminal</span>
+            </div>
+            <span id="contact-status-light" class="w-2 h-2 rounded-full bg-slate-800 transition-colors duration-300"></span>
+          </div>
+
+          <div id="form-container">
+            <form id="dispatch-form" onsubmit="transmitDispatch(event)" class="flex flex-col gap-6">
+              
+              <!-- Input Name -->
+              <div class="flex flex-col gap-2">
+                <label class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">01 // Agent Identity (Name)</label>
+                <input type="text" required placeholder="e.g. Marcus Vance" class="w-full px-4 py-3 rounded-xl border border-white/5 bg-white/[0.01] focus:outline-none focus:border-purple-500/40 text-slate-200 text-sm transition-colors">
+              </div>
+
+              <!-- Input Email -->
+              <div class="flex flex-col gap-2">
+                <label class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">02 // Communication Port (Email)</label>
+                <input type="email" required placeholder="e.g. marcus@quantcorp.com" class="w-full px-4 py-3 rounded-xl border border-white/5 bg-white/[0.01] focus:outline-none focus:border-purple-500/40 text-slate-200 text-sm transition-colors">
+              </div>
+
+              <!-- Input Message -->
+              <div class="flex flex-col gap-2">
+                <label class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">03 // Operation Payload (Message)</label>
+                <textarea required rows="4" placeholder="Describe your agentic parameters or project parameters..." class="w-full px-4 py-3 rounded-xl border border-white/5 bg-white/[0.01] focus:outline-none focus:border-purple-500/40 text-slate-200 text-sm transition-colors resize-none"></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="border-t border-white/5 pt-6 mt-2 flex flex-col items-center">
+                <button type="submit" disabled id="dispatch-btn" class="w-full py-4 rounded-full font-semibold text-sm flex items-center justify-center gap-2 transition-all bg-white/5 border border-white/5 text-slate-600 cursor-not-allowed">
+                  <span id="btn-text">NODE LOCKED // CONNECT PIPELINE</span>
+                  <i data-lucide="send" class="w-4 h-4 text-slate-600"></i>
+                </button>
+                <span class="text-[9px] font-mono text-slate-600 mt-3 text-center">
+                  * Scroll to the absolute bottom to sync the final energy node and unlock transmission.
+                </span>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 9. Interactive Custom Quote Modal -->
+    <div id="quote-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+      <!-- Modal Content Shell -->
+      <div class="relative w-[90%] max-w-3xl rounded-[32px] border border-white/10 bg-[#09090b]/95 p-6 md:p-10 flex flex-col md:flex-row gap-8 shadow-[0_0_50px_rgba(99,102,241,0.2)]">
+        
+        <!-- Close Button -->
+        <button onclick="closeQuoteModal()" class="absolute top-6 right-6 w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-400 hover:text-white hover:rotate-90 transition-all cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Left Column: Interactive SVG Pipeline (1/3 width) -->
+        <div class="w-full md:w-1/3 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-white/5 pb-6 md:pb-0 md:pr-6">
+          <h4 class="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-6 text-center">Pipeline Sync State</h4>
+          
+          <!-- Custom SVG Pipeline representing form progress -->
+          <svg class="w-20 h-[280px] overflow-visible" viewBox="0 0 60 280">
+            <!-- Pipeline Path definitions -->
+            <path id="qp-1" d="M 30,20 L 30,70" stroke="rgba(255,255,255,0.05)" stroke-width="3" stroke-linecap="round" />
+            <path id="qp-2" d="M 30,70 L 30,120" stroke="rgba(255,255,255,0.05)" stroke-width="3" stroke-linecap="round" />
+            <path id="qp-3" d="M 30,120 L 30,170" stroke="rgba(255,255,255,0.05)" stroke-width="3" stroke-linecap="round" />
+            <path id="qp-4" d="M 30,170 L 30,220" stroke="rgba(255,255,255,0.05)" stroke-width="3" stroke-linecap="round" />
+            <path id="qp-5" d="M 30,220 L 30,260" stroke="rgba(255,255,255,0.05)" stroke-width="3" stroke-linecap="round" />
+
+            <!-- Node circles corresponding to inputs -->
+            <circle id="qn-1" cx="30" cy="20" r="6" fill="rgba(255,255,255,0.3)" />
+            <circle id="qn-2" cx="30" cy="70" r="6" fill="rgba(255,255,255,0.3)" />
+            <circle id="qn-3" cx="30" cy="120" r="6" fill="rgba(255,255,255,0.3)" />
+            <circle id="qn-4" cx="30" cy="170" r="6" fill="rgba(255,255,255,0.3)" />
+            <circle id="qn-5" cx="30" cy="220" r="6" fill="rgba(255,255,255,0.3)" />
+            <circle id="qn-6" cx="30" cy="260" r="8" fill="rgba(255,255,255,0.3)" />
+
+            <!-- SVG Labels text -->
+            <text x="44" y="23" fill="#64748b" font-family="monospace" font-size="8px">NAME</text>
+            <text x="44" y="73" fill="#64748b" font-family="monospace" font-size="8px">EMAIL</text>
+            <text x="44" y="123" fill="#64748b" font-family="monospace" font-size="8px">PHONE</text>
+            <text x="44" y="173" fill="#64748b" font-family="monospace" font-size="8px">SERVICE</text>
+            <text x="44" y="223" fill="#64748b" font-family="monospace" font-size="8px">DESCR</text>
+            <text x="44" y="263" fill="#64748b" font-family="monospace" font-size="8px">SYNC</text>
+          </svg>
+        </div>
+
+        <!-- Right Column: Form Inputs (2/3 width) -->
+        <div class="flex-1 flex flex-col justify-between">
+          <div class="mb-4">
+            <div class="flex items-center gap-2 mb-1 text-indigo-400">
+              <i data-lucide="shield-check" class="w-4 h-4 animate-pulse"></i>
+              <span class="text-xs font-mono tracking-widest uppercase">System Sync Portal</span>
+            </div>
+            <h3 class="text-2xl font-heading font-extrabold text-white">Initialize Project Quote</h3>
+          </div>
+
+          <form id="quote-form" onsubmit="submitQuoteForm(event)" class="flex flex-col gap-4">
+            <!-- Name -->
+            <div class="flex flex-col gap-1.5">
+              <label class="text-[9px] font-mono text-slate-500 uppercase">01 // IDENTITY (Name)</label>
+              <input type="text" id="q-name" required placeholder="e.g. Marcus Vance" oninput="updateFormPipeline()" class="w-full px-4 py-2 rounded-xl border border-white/5 bg-white/[0.02] focus:outline-none focus:border-indigo-500/40 text-slate-200 text-xs transition-colors">
+            </div>
+
+            <!-- Email & Phone in a row -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label class="text-[9px] font-mono text-slate-500 uppercase">02 // PORT (Email)</label>
+                <input type="email" id="q-email" required placeholder="e.g. marcus@quant.com" oninput="updateFormPipeline()" class="w-full px-4 py-2 rounded-xl border border-white/5 bg-white/[0.02] focus:outline-none focus:border-indigo-500/40 text-slate-200 text-xs transition-colors">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="text-[9px] font-mono text-slate-500 uppercase">03 // TEL (Phone)</label>
+                <input type="tel" id="q-phone" required placeholder="e.g. +1 555 123 4567" oninput="updateFormPipeline()" class="w-full px-4 py-2 rounded-xl border border-white/5 bg-white/[0.02] focus:outline-none focus:border-indigo-500/40 text-slate-200 text-xs transition-colors">
+              </div>
+            </div>
+
+            <!-- Service Dropdown -->
+            <div class="flex flex-col gap-1.5">
+              <label class="text-[9px] font-mono text-slate-500 uppercase">04 // CATEGORY (Service Node)</label>
+              <select id="q-service" required onchange="updateFormPipeline()" class="w-full px-4 py-2 rounded-xl border border-white/5 bg-white/[0.02] focus:outline-none focus:border-indigo-500/40 text-slate-400 text-xs transition-colors cursor-pointer appearance-none">
+                <option value="" disabled selected>Select a service parameter...</option>
+                <option value="AI Agents">AI Agents</option>
+                <option value="AI Automation">AI Automation</option>
+                <option value="AI Service">AI Service</option>
+                <option value="Not sure">Not sure</option>
+              </select>
+            </div>
+
+            <!-- Message -->
+            <div class="flex flex-col gap-1.5">
+              <label class="text-[9px] font-mono text-slate-500 uppercase">05 // PARAMETERS (Project Brief)</label>
+              <textarea id="q-message" required rows="3" placeholder="Describe the autonomous workflow requirements..." oninput="updateFormPipeline()" class="w-full px-4 py-2 rounded-xl border border-white/5 bg-white/[0.02] focus:outline-none focus:border-indigo-500/40 text-slate-200 text-xs transition-colors resize-none"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="mt-2">
+              <button type="submit" disabled id="q-submit-btn" class="w-full py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all bg-white/5 border border-white/5 text-slate-600 cursor-not-allowed">
+                <span>Pipeline Fragmented</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 10. Mobile Menu Drawer Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[45] bg-[#030303]/98 backdrop-blur-2xl flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-all duration-300">
+      <div class="flex flex-col items-center gap-6 text-lg font-medium text-slate-300">
+        <button onclick="handleMobileNav('services')" class="hover:text-white transition-colors py-2 px-4 relative">Services</button>
+        <button onclick="handleMobileNav('agentic')" class="hover:text-white transition-colors py-2 px-4 relative">Agentic AI</button>
+        <button onclick="handleMobileNav('automation')" class="hover:text-white transition-colors py-2 px-4 relative">Workflows</button>
+        <button onclick="handleMobileNav('webdev')" class="hover:text-white transition-colors py-2 px-4 relative">UI Lab</button>
+        <button onclick="handleMobileNav('portfolio')" class="hover:text-white transition-colors py-2 px-4 relative">Portfolio</button>
+        <button onclick="handleMobileNav('contact')" class="hover:text-white transition-colors py-2 px-4 relative">Contact</button>
+      </div>
+      <div class="mt-8 flex flex-col items-center gap-4">
+        <button onclick="handleMobileNav('quote')" class="px-6 py-2.5 text-xs font-bold text-white rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.4)] shadow-md">
+          Get A Quote
+        </button>
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-md border border-white/5 bg-white/5 font-mono text-xs text-indigo-400 font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+          <span id="sys-clock-mobile">SYS:00:00:00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="w-full bg-[#030303] border-t border-white/5 py-8 text-center text-xs font-mono text-slate-600">
+      <span>© 2026 REALISTIC AI ECOSYSTEM. ALL RIGHTS RESERVED.</span>
+    </footer>
+
+    <!-- GSAP + ScrollTrigger via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    
+    <!-- Lenis smooth scrolling via CDN -->
+    <script src="https://unpkg.com/lenis@1.1.5/dist/lenis.min.js"></script>
+
+    <!-- MAIN CORE SCRIPT -->
+    <script>
+      // 1. Initialize Lucide Icons
+      lucide.createIcons();
+
+      // 2. Navigation smooth scrolling helper
+      function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Mobile Menu Actions
+      let mobileMenuOpen = false;
+      function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+        mobileMenuOpen = !mobileMenuOpen;
+        if (mobileMenuOpen) {
+          if (menu) {
+            menu.classList.remove('opacity-0', 'pointer-events-none');
+            menu.classList.add('opacity-100', 'pointer-events-auto');
+          }
+          if (icon) icon.setAttribute('data-lucide', 'x');
+        } else {
+          if (menu) {
+            menu.classList.remove('opacity-100', 'pointer-events-auto');
+            menu.classList.add('opacity-0', 'pointer-events-none');
+          }
+          if (icon) icon.setAttribute('data-lucide', 'menu');
+        }
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function handleMobileNav(sectionId) {
+        toggleMobileMenu();
+        if (sectionId === 'quote') {
+          setTimeout(() => {
+            openQuoteModal();
+          }, 350);
+        } else {
+          setTimeout(() => {
+            scrollToSection(sectionId);
+          }, 350);
+        }
+      }
+
+      // 3. Sys clock updater
+      setInterval(() => {
+        const date = new Date();
+        const timeStr = date.toLocaleTimeString('en-US', { hour12: false });
+        const c1 = document.getElementById('sys-clock');
+        const c2 = document.getElementById('sys-clock-mobile');
+        if (c1) c1.innerText = 'SYS:' + timeStr;
+        if (c2) c2.innerText = 'SYS:' + timeStr;
+      }, 1000);
+
+      // 4. Custom Cursor GSAP control
+      const cDot = document.getElementById('cursor-dot');
+      const cRing = document.getElementById('cursor-ring');
+      
+      const cSetDotX = gsap.quickSetter(cDot, "x", "px");
+      const cSetDotY = gsap.quickSetter(cDot, "y", "px");
+      const cSetRingX = gsap.quickSetter(cRing, "x", "px");
+      const cSetRingY = gsap.quickSetter(cRing, "y", "px");
+
+      window.addEventListener('mousemove', (e) => {
+        cSetDotX(e.clientX - 4);
+        cSetDotY(e.clientY - 4);
+        gsap.to(cRing, {
+          x: e.clientX - 20,
+          y: e.clientY - 20,
+          duration: 0.35,
+          ease: "power2.out",
+          overwrite: "auto"
+        });
+      });
+
+      // Hover expansions
+      document.querySelectorAll('button, a, input, textarea, .tilt-card').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          gsap.to(cDot, { scale: 3, backgroundColor: '#0ea5e9', duration: 0.2 });
+          gsap.to(cRing, { scale: 1.4, borderColor: '#0ea5e9', backgroundColor: 'rgba(14,165,233,0.06)', duration: 0.2 });
+        });
+        el.addEventListener('mouseleave', () => {
+          gsap.to(cDot, { scale: 1, backgroundColor: '#ffffff', duration: 0.2 });
+          gsap.to(cRing, { scale: 1, borderColor: 'rgba(255,255,255,0.2)', backgroundColor: 'transparent', duration: 0.2 });
+        });
+      });
+
+      // 5. Card Tilt & Glow logic
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const xc = rect.width / 2;
+          const yc = rect.height / 2;
+          
+          const rotateX = ((yc - y) / yc) * 12;
+          const rotateY = ((x - xc) / xc) * 12;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+          card.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+          card.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
+
+      // Magnetic buttons logic
+      document.querySelectorAll('.magnetic-btn').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          gsap.to(btn, { x: x * 0.35, y: y * 0.35, duration: 0.3 });
+        });
+        btn.addEventListener('mouseleave', () => {
+          gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: "elastic.out(1, 0.3)" });
+        });
+      });
+
+      // 6. Background canvas particles
+      const bgCanvas = document.getElementById('bg-canvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      let bgW = (bgCanvas.width = window.innerWidth);
+      let bgH = (bgCanvas.height = window.innerHeight);
+
+      const bgParticles = [];
+      for (let i = 0; i < 50; i++) {
+        bgParticles.push({
+          x: Math.random() * bgW,
+          y: Math.random() * bgH,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          r: Math.random() * 1.5 + 0.6,
+          a: Math.random() * 0.4 + 0.1
+        });
+      }
+
+      let mX, mY;
+      window.addEventListener('mousemove', (e) => { mX = e.clientX; mY = e.clientY; }, { passive: true });
+      window.addEventListener('resize', () => {
+        bgW = bgCanvas.width = window.innerWidth;
+        bgH = bgCanvas.height = window.innerHeight;
+        
+        // Resize hero canvas dynamically
+        const hCanvas = document.getElementById('hero-canvas');
+        if (hCanvas) {
+          hW = hCanvas.width = window.innerWidth;
+          hH = hCanvas.height = window.innerHeight;
+        }
+
+        // Resize agentic canvas dynamically
+        const aCanvas = document.getElementById('agentic-canvas');
+        if (aCanvas) {
+          aW = aCanvas.width = window.innerWidth;
+          aH = aCanvas.height = window.innerHeight * 0.85;
+        }
+      }, { passive: true });
+
+      function animateBg() {
+        bgCtx.clearRect(0, 0, bgW, bgH);
+        
+        // Draw grid
+        bgCtx.strokeStyle = 'rgba(255, 255, 255, 0.012)';
+        bgCtx.lineWidth = 1;
+        const gSize = 80;
+        bgCtx.beginPath();
+        for (let x = 0; x < bgW; x += gSize) {
+          bgCtx.moveTo(x, 0); bgCtx.lineTo(x, bgH);
+        }
+        for (let y = 0; y < bgH; y += gSize) {
+          bgCtx.moveTo(0, y); bgCtx.lineTo(bgW, y);
+        }
+        bgCtx.stroke();
+
+        // Draw particles
+        bgParticles.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0) p.x = bgW; if (p.x > bgW) p.x = 0;
+          if (p.y < 0) p.y = bgH; if (p.y > bgH) p.y = 0;
+
+          if (mX !== undefined && mY !== undefined) {
+            const dx = p.x - mX;
+            const dy = p.y - mY;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 120) {
+              const force = (120 - dist) / 120;
+              p.x += (dx / dist) * force * 1.5;
+              p.y += (dy / dist) * force * 1.5;
+            }
+          }
+
+          bgCtx.save();
+          bgCtx.globalAlpha = p.a;
+          bgCtx.beginPath();
+          bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          bgCtx.fillStyle = '#38bdf8';
+          bgCtx.fill();
+          bgCtx.restore();
+        });
+
+        requestAnimationFrame(animateBg);
+      }
+      animateBg();
+
+      // 7. Initialize Lenis + GSAP ScrollTrigger
+      gsap.registerPlugin(ScrollTrigger);
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+      });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+
+      // 8. SECTION 1: HERO SCROLL ANIMATIONS
+      const heroCanvas = document.getElementById('hero-canvas');
+      const heroCtx = heroCanvas.getContext('2d');
+      let hW = (heroCanvas.width = window.innerWidth);
+      let hH = (heroCanvas.height = window.innerHeight);
+
+      const hNodes = [
+        { id: 'center', x: hW / 2, y: hH / 2, size: 10, targetSize: 18, color: '#38bdf8' },
+        { id: 'topLeft', x: hW * 0.22, y: hH * 0.25, size: 6, targetSize: 12, color: '#818cf8' },
+        { id: 'topRight', x: hW * 0.78, y: hH * 0.3, size: 6, targetSize: 12, color: '#c084fc' },
+        { id: 'bottomLeft', x: hW * 0.18, y: hH * 0.72, size: 6, targetSize: 12, color: '#f472b6' },
+        { id: 'bottomRight', x: hW * 0.82, y: hH * 0.75, size: 6, targetSize: 12, color: '#22d3ee' }
+      ];
+
+      const hConns = [
+        { from: 'center', to: 'topLeft' },
+        { from: 'center', to: 'topRight' },
+        { from: 'center', to: 'bottomLeft' },
+        { from: 'center', to: 'bottomRight' },
+        { from: 'topLeft', to: 'bottomLeft' },
+        { from: 'topRight', to: 'bottomRight' }
+      ];
+
+      const hParticles = [];
+      for (let i = 0; i < 40; i++) {
+        hParticles.push({
+          x: Math.random() * hW,
+          y: Math.random() * hH,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
+          size: Math.random() * 1.5 + 0.5
+        });
+      }
+
+      let heroProgress = 0;
+      let hSignals = [];
+
+      gsap.to({}, {
+        scrollTrigger: {
+          trigger: "#hero-section",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: (self) => {
+            heroProgress = self.progress;
+            document.getElementById('hero-scroll-bar').style.width = (heroProgress * 100) + '%';
+            
+            if (heroProgress >= 0.75) {
+              document.getElementById('scroll-prompt').innerText = "Discover System";
+              gsap.to("#hero-text", { opacity: 1, y: 0, duration: 0.8, overwrite: "auto" });
+            } else {
+              document.getElementById('scroll-prompt').innerText = "Scroll to Repair & Boot";
+              gsap.to("#hero-text", { opacity: 0, y: 40, duration: 0.5, overwrite: "auto" });
+            }
+          }
+        }
+      });
+
+      function animateHero() {
+        heroCtx.clearRect(0, 0, hW, hH);
+        
+        const scale = 0.95 + heroProgress * 0.1;
+        const tx = (hW - hW * scale) / 2;
+        const ty = (hH - hH * scale) / 2;
+
+        heroCtx.save();
+        heroCtx.translate(tx, ty);
+        heroCtx.scale(scale, scale);
+
+        // Connections drawing
+        hConns.forEach(conn => {
+          const n1 = hNodes.find(n => n.id === conn.from);
+          const n2 = hNodes.find(n => n.id === conn.to);
+          if (!n1 || !n2) return;
+
+          const dx = n2.x - n1.x;
+          const dy = n2.y - n1.y;
+
+          heroCtx.lineWidth = 1.5;
+
+          if (heroProgress < 0.75) {
+            const ratio = 0.28 + heroProgress * 0.3;
+            
+            heroCtx.beginPath();
+            heroCtx.moveTo(n1.x, n1.y);
+            heroCtx.lineTo(n1.x + dx * ratio, n1.y + dy * ratio);
+            heroCtx.strokeStyle = n1.color;
+            heroCtx.globalAlpha = 0.15 + heroProgress * 0.2;
+            heroCtx.stroke();
+
+            heroCtx.beginPath();
+            heroCtx.moveTo(n2.x, n2.y);
+            heroCtx.lineTo(n2.x - dx * ratio, n2.y - dy * ratio);
+            heroCtx.strokeStyle = n2.color;
+            heroCtx.globalAlpha = 0.15 + heroProgress * 0.2;
+            heroCtx.stroke();
+          } else {
+            heroCtx.beginPath();
+            heroCtx.moveTo(n1.x, n1.y);
+            heroCtx.lineTo(n2.x, n2.y);
+            const g = heroCtx.createLinearGradient(n1.x, n1.y, n2.x, n2.y);
+            g.addColorStop(0, n1.color);
+            g.addColorStop(1, n2.color);
+            heroCtx.strokeStyle = g;
+            heroCtx.globalAlpha = 0.65;
+            heroCtx.stroke();
+
+            // Spawn pulses
+            if (Math.random() < 0.015 && hSignals.length < 8) {
+              hSignals.push({ from: n1, to: n2, p: 0, speed: 0.008 + Math.random() * 0.01 });
+            }
+          }
+        });
+
+        // Pulses drawing
+        hSignals.forEach((sig, index) => {
+          sig.p += sig.speed;
+          if (sig.p >= 1) {
+            hSignals.splice(index, 1);
+            return;
+          }
+          const sx = sig.from.x + (sig.to.x - sig.from.x) * sig.p;
+          const sy = sig.from.y + (sig.to.y - sig.from.y) * sig.p;
+          heroCtx.beginPath();
+          heroCtx.arc(sx, sy, 4, 0, Math.PI * 2);
+          heroCtx.fillStyle = '#38bdf8';
+          heroCtx.fill();
+        });
+
+        // Nodes drawing
+        hNodes.forEach(n => {
+          const currentSize = n.size + (n.targetSize - n.size) * heroProgress;
+          heroCtx.beginPath();
+          heroCtx.arc(n.x, n.y, currentSize, 0, Math.PI * 2);
+          heroCtx.fillStyle = n.color;
+          heroCtx.globalAlpha = 0.25 + heroProgress * 0.6;
+          heroCtx.fill();
+        });
+
+        // Particles
+        hParticles.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > hW) p.vx *= -1;
+          if (p.y < 0 || p.y > hH) p.vy *= -1;
+
+          if (heroProgress < 0.75) {
+            const dist = Math.hypot(p.x - hW/2, p.y - hH/2);
+            if (dist < 180) {
+              p.vx = ((p.x - hW/2) / dist) * 0.7;
+              p.vy = ((p.y - hH/2) / dist) * 0.7;
+            }
+          }
+          heroCtx.beginPath();
+          heroCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          heroCtx.fillStyle = '#ffffff';
+          heroCtx.globalAlpha = 0.2 + heroProgress * 0.4;
+          heroCtx.fill();
+        });
+
+        heroCtx.restore();
+        requestAnimationFrame(animateHero);
+      }
+      animateHero();
+
+      // Connector loop pulses
+      document.querySelectorAll('.energy-pulse').forEach((pulse, idx) => {
+        gsap.to(pulse, {
+          y: 150,
+          duration: 2.2,
+          repeat: -1,
+          ease: "none",
+          delay: idx * 0.35
+        });
+      });
+
+      // 9. SECTION 3: AGENTIC AI NETWORK ANIMATION
+      const agenticCanvas = document.getElementById('agentic-canvas');
+      const agenticCtx = agenticCanvas.getContext('2d');
+      let aW = (agenticCanvas.width = window.innerWidth);
+      let aH = (agenticCanvas.height = window.innerHeight * 0.85);
+
+      let agenticProgress = 0;
+      
+      gsap.to({}, {
+        scrollTrigger: {
+          trigger: "#agentic",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: (self) => {
+            agenticProgress = self.progress;
+            if (agenticProgress > 0.65) {
+              document.getElementById('agentic-status-text').innerText = "Synaptic connections complete. Click on nodes to propagate cognitive query impulses.";
+            } else {
+              document.getElementById('agentic-status-text').innerText = "Scroll down to align neural circuits and synthesize the network.";
+            }
+          }
+        }
+      });
+
+      const aLayers = [4, 6, 8, 6, 4];
+      const aNodes = [];
+      const lSpacing = aW * 0.65 / (aLayers.length - 1);
+      const startX = aW * 0.18;
+
+      const structuredPos = [];
+      aLayers.forEach((count, layerIdx) => {
+        const x = startX + layerIdx * lSpacing;
+        const vSpacing = aH * 0.55 / (count - 1);
+        const startY = aH * 0.225;
+        for (let i = 0; i < count; i++) {
+          structuredPos.push({ x, y: startY + i * vSpacing, layer: layerIdx });
+        }
+      });
+
+      for (let i = 0; i < 45; i++) {
+        const target = structuredPos[i % structuredPos.length];
+        aNodes.push({
+          rx: Math.random() * aW,
+          ry: Math.random() * aH,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
+          tx: target.x + (Math.random() - 0.5) * 15,
+          ty: target.y + (Math.random() - 0.5) * 15,
+          layer: target.layer,
+          size: Math.random() * 2 + 1.5,
+          glowIntensity: 0,
+          label: ['PARSE', 'REASON', 'EXECUTE', 'QUERY', 'DECIDE', 'OPTIMIZE', 'LEARN'][Math.floor(Math.random() * 7)]
+        });
+      }
+
+      let aImpulses = [];
+
+      agenticCanvas.addEventListener('click', (e) => {
+        const rect = agenticCanvas.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const clickY = e.clientY - rect.top;
+
+        let closest = null;
+        let minDist = Infinity;
+        aNodes.forEach(p => {
+          const cx = p.rx * (1 - agenticProgress) + p.tx * agenticProgress;
+          const cy = p.ry * (1 - agenticProgress) + p.ty * agenticProgress;
+          const d = Math.hypot(clickX - cx, clickY - cy);
+          if (d < minDist) { minDist = d; closest = p; }
+        });
+
+        if (closest && minDist < 150) {
+          closest.glowIntensity = 1.8;
+          
+          // Terminal Log
+          const logTerminal = document.getElementById('agentic-terminal-logs');
+          if (logTerminal.innerText.includes("SYSTEM IDLE")) logTerminal.innerHTML = '';
+          logTerminal.innerHTML = `
+            <div class="flex justify-between items-start mb-1 animate-[fadeInDown_0.2s_ease-out]">
+              <span class="text-slate-500 font-semibold">${new Date().toLocaleTimeString()}</span>
+              <span class="text-cyan-400 font-semibold">synapse_trigger_${closest.label.toLowerCase()}</span>
+              <span class="text-emerald-500 bg-emerald-500/10 px-1 rounded-sm border border-emerald-500/20">RESOLVED</span>
+            </div>
+          ` + logTerminal.innerHTML;
+
+          // Propagate pulses
+          aNodes.forEach(t => {
+            if (t.layer === closest.layer + 1) {
+              aImpulses.push({
+                sx: closest.rx * (1 - agenticProgress) + closest.tx * agenticProgress,
+                sy: closest.ry * (1 - agenticProgress) + closest.ty * agenticProgress,
+                tx: t.rx * (1 - agenticProgress) + t.tx * agenticProgress,
+                ty: t.ry * (1 - agenticProgress) + t.ty * agenticProgress,
+                target: t,
+                pct: 0,
+                speed: 0.02 + Math.random() * 0.015
+              });
+            }
+          });
+        }
+      });
+
+      function animateAgentic() {
+        agenticCtx.clearRect(0, 0, aW, aH);
+
+        // Connections drawing
+        for (let i = 0; i < aNodes.length; i++) {
+          const p1 = aNodes[i];
+          const x1 = p1.rx * (1 - agenticProgress) + p1.tx * agenticProgress;
+          const y1 = p1.ry * (1 - agenticProgress) + p1.ty * agenticProgress;
+
+          for (let j = i + 1; j < aNodes.length; j++) {
+            const p2 = aNodes[j];
+            const x2 = p2.rx * (1 - agenticProgress) + p2.tx * agenticProgress;
+            const y2 = p2.ry * (1 - agenticProgress) + p2.ty * agenticProgress;
+
+            const d = Math.hypot(x2 - x1, y2 - y1);
+            let draw = false;
+            let op = 0;
+
+            if (agenticProgress < 0.4) {
+              if (d < 90) { draw = true; op = (90 - d) / 90 * 0.15; }
+            } else {
+              if (p2.layer === p1.layer + 1 && d < aW * 0.22) { draw = true; op = 0.05 + agenticProgress * 0.18; }
+            }
+
+            if (draw) {
+              agenticCtx.beginPath();
+              agenticCtx.moveTo(x1, y1);
+              agenticCtx.lineTo(x2, y2);
+              agenticCtx.strokeStyle = `rgba(129, 140, 248, ${op})`;
+              agenticCtx.stroke();
+            }
+          }
+        }
+
+        // Impulses
+        aImpulses.forEach((imp, index) => {
+          imp.pct += imp.speed;
+          if (imp.pct >= 1) {
+            imp.target.glowIntensity = 1.2;
+            aImpulses.splice(index, 1);
+            return;
+          }
+          const cx = imp.sx + (imp.tx - imp.sx) * imp.pct;
+          const cy = imp.sy + (imp.ty - imp.sy) * imp.pct;
+          agenticCtx.beginPath();
+          agenticCtx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+          agenticCtx.fillStyle = '#67e8f9';
+          agenticCtx.fill();
+        });
+
+        // Nodes drawing
+        aNodes.forEach(p => {
+          p.rx += p.vx; p.ry += p.vy;
+          if (p.rx < 0) p.rx = aW; if (p.rx > aW) p.rx = 0;
+          if (p.ry < 0) p.ry = aH; if (p.ry > aH) p.ry = 0;
+
+          const cx = p.rx * (1 - agenticProgress) + p.tx * agenticProgress;
+          const cy = p.ry * (1 - agenticProgress) + p.ty * agenticProgress;
+
+          if (p.glowIntensity > 0) p.glowIntensity -= 0.02;
+
+          agenticCtx.beginPath();
+          agenticCtx.arc(cx, cy, p.size + p.glowIntensity * 5, 0, Math.PI * 2);
+          agenticCtx.fillStyle = agenticProgress > 0.65 ? '#818cf8' : '#38bdf8';
+          agenticCtx.globalAlpha = 0.25 + agenticProgress * 0.5 + p.glowIntensity * 0.4;
+          agenticCtx.fill();
+
+          if (agenticProgress > 0.75 && p.glowIntensity > 0.4) {
+            agenticCtx.font = '8px monospace';
+            agenticCtx.fillStyle = '#67e8f9';
+            agenticCtx.globalAlpha = p.glowIntensity;
+            agenticCtx.fillText(p.label, cx - 18, cy - 10);
+          }
+        });
+
+        requestAnimationFrame(animateAgentic);
+      }
+      animateAgentic();
+
+      // 10. SECTION 4: WORKFLOW ANIMATION
+      const wfPath = document.getElementById('wf-pipeline-path');
+      const wfPulse = document.getElementById('wf-pulse');
+      const pathLen = wfPath.getTotalLength();
+      wfPath.style.strokeDasharray = pathLen;
+      wfPath.style.strokeDashoffset = pathLen;
+
+      gsap.to({}, {
+        scrollTrigger: {
+          trigger: "#automation",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            wfPath.style.strokeDashoffset = pathLen * (1 - p);
+            
+            const pt = wfPath.getPointAtLength(p * pathLen);
+            wfPulse.setAttribute('cx', pt.x);
+            wfPulse.setAttribute('cy', pt.y);
+            wfPulse.setAttribute('opacity', p > 0.02 && p < 0.98 ? 1 : 0);
+
+            // Highlight step
+            const activeIdx = Math.max(0, Math.min(8, Math.floor(p * 9)));
+            document.getElementById('wf-active-node-idx').innerText = `0${activeIdx + 1} / 09`;
+            
+            document.querySelectorAll('#wf-nodes-container .wf-node-item').forEach((item, index) => {
+              const card = item.querySelector('div');
+              const dot = item.querySelector('.status-dot');
+              const icon = item.querySelector('i');
+              const label = item.querySelector('.label-text');
+              const desc = item.querySelector('.desc-text');
+              
+              if (index === activeIdx) {
+                card.className = "w-[190px] md:w-[220px] rounded-2xl border border-indigo-500 bg-[#09090b]/90 shadow-[0_0_20px_rgba(99,102,241,0.2)] scale-105 p-4 transition-all duration-300 flex items-center gap-3 relative z-10";
+                dot.className = "status-dot absolute top-2 right-2 w-2 h-2 rounded-full bg-indigo-400 animate-ping";
+                icon.className = "w-4 h-4 text-indigo-400";
+                label.className = "text-xs font-bold font-heading text-white label-text";
+                desc.innerText = "Processing payload...";
+              } else if (index < activeIdx) {
+                card.className = "w-[190px] md:w-[220px] rounded-2xl border border-emerald-500/30 bg-[#09090b]/80 p-4 transition-all duration-300 flex items-center gap-3 relative z-10";
+                dot.className = "status-dot absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-500";
+                icon.className = "w-4 h-4 text-emerald-400";
+                label.className = "text-xs font-bold font-heading text-white label-text";
+                desc.innerText = "Resolved ok";
+              } else {
+                card.className = "w-[190px] md:w-[220px] rounded-2xl border border-white/5 bg-[#09090b]/40 opacity-40 p-4 transition-all duration-300 flex items-center gap-3 relative z-10";
+                dot.className = "status-dot absolute top-2 right-2 w-2 h-2 rounded-full hidden bg-slate-800";
+                icon.className = "w-4 h-4 text-slate-500";
+                label.className = "text-xs font-bold font-heading text-slate-500 label-text";
+                // restore text description
+                const originalDescs = [
+                  'New contact triggers webhooks', 'Reads data & intent', 'Evaluates workflow path',
+                  'Updates pipeline details', 'Delivers custom deck', 'Schedules introductory call',
+                  'Pings team with lead bio', 'Generates contract invoice', 'Process successfully archived'
+                ];
+                desc.innerText = originalDescs[index];
+              }
+            });
+          }
+        }
+      });
+
+      // 11. SECTION 5: WEB SHOWCASE ASSEMBLY SCRUB
+      gsap.to({}, {
+        scrollTrigger: {
+          trigger: "#webdev",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            let stage = 1;
+            if (p < 0.25) stage = 1;
+            else if (p < 0.55) stage = 2;
+            else if (p < 0.8) stage = 3;
+            else stage = 4;
+
+            // Highlight cards
+            document.querySelectorAll('.assembly-indicator-card').forEach((card, index) => {
+              const currentIdx = index + 1;
+              if (stage === currentIdx) {
+                card.className = "assembly-indicator-card p-4 rounded-2xl border border-indigo-500 bg-indigo-500/5 shadow-[0_0_15px_rgba(99,102,241,0.15)] scale-105 transition-all duration-300";
+                card.querySelector('.ind-num').className = "font-mono text-sm font-bold text-indigo-400 ind-num";
+                card.querySelector('.ind-title').className = "text-sm font-heading font-bold text-white ind-title";
+              } else if (stage >= currentIdx) {
+                card.className = "assembly-indicator-card p-4 rounded-2xl border border-white/10 opacity-70 transition-all duration-300";
+                card.querySelector('.ind-num').className = "font-mono text-sm font-bold text-indigo-400 ind-num";
+                card.querySelector('.ind-title').className = "text-sm font-heading font-bold text-white ind-title";
+              } else {
+                card.className = "assembly-indicator-card p-4 rounded-2xl border border-white/5 opacity-20 transition-all duration-300";
+                card.querySelector('.ind-num').className = "font-mono text-sm font-bold text-slate-600 ind-num";
+                card.querySelector('.ind-title').className = "text-sm font-heading font-bold text-slate-600 ind-title";
+              }
+            });
+
+            // Assemble mock dashboard UI
+            // Assemble mock dashboard UI
+            const mock = document.getElementById('mock-dashboard');
+            const hBar = document.getElementById('mock-dash-header');
+            const titleBar = document.getElementById('mock-dash-titlebar');
+            const sidebar = document.getElementById('mock-dash-sidebar');
+            const banner = document.getElementById('mock-dash-banner');
+            const card1 = document.getElementById('mock-dash-card1');
+            const card2 = document.getElementById('mock-dash-card2');
+            const actionBtn = document.getElementById('mock-dash-action');
+
+            if (!mock) return;
+            
+            // Layout dimensions transition
+            if (stage === 1) {
+              mock.className = "w-full max-w-xl rounded-2xl border border-slate-800 bg-transparent h-[360px] transition-all duration-500 overflow-hidden flex flex-col";
+              if (hBar) hBar.style.borderColor = "rgba(255, 255, 255, 0.05)";
+              if (titleBar) titleBar.className = "w-36 h-3 rounded-full bg-slate-800 transition-all";
+              if (actionBtn) actionBtn.className = "w-6 h-6 rounded bg-slate-800 transition-all opacity-0 flex items-center justify-center";
+              if (sidebar) sidebar.style.borderColor = "rgba(255, 255, 255, 0.05)";
+              
+              document.querySelectorAll('.sb-item').forEach(e => {
+                e.className = "h-6 rounded border border-slate-800 flex items-center gap-2 px-1.5 sb-item bg-transparent";
+                const icon = e.querySelector('.sb-icon');
+                const txt = e.querySelector('.sb-text');
+                if (icon) icon.className = "w-3.5 h-3.5 rounded-sm bg-slate-800 sb-icon";
+                if (txt) txt.className = "h-2 rounded-full flex-1 bg-slate-800 sb-text";
+              });
+              
+              if (banner) {
+                banner.className = "p-4 rounded-xl border border-slate-800 bg-transparent flex justify-between items-center transition-all";
+                const bT = banner.querySelector('.banner-t');
+                const bS = banner.querySelector('.banner-s');
+                const bI = banner.querySelector('.banner-icon');
+                if (bT) bT.className = "h-3 rounded-full w-24 bg-slate-800 banner-t";
+                if (bS) bS.className = "h-2 rounded-full w-36 bg-slate-800 banner-s";
+                if (bI) bI.style.display = "none";
+              }
+              
+              if (card1) {
+                card1.className = "p-4 rounded-xl border border-slate-800 bg-transparent flex flex-col justify-between transition-all";
+                const c1T = card1.querySelector('.card-t');
+                const c1C = card1.querySelector('.card-chart-content');
+                if (c1T) c1T.className = "h-2.5 rounded-full w-12 bg-slate-800 card-t";
+                if (c1C) c1C.innerHTML = `<div class="h-10 w-full border border-dashed border-slate-800 rounded flex items-center justify-center font-mono text-[9px] text-slate-800 placeholder-box">[CHART_GRID]</div>`;
+              }
+              
+              if (card2) {
+                card2.className = "p-4 rounded-xl border border-slate-800 bg-transparent flex flex-col justify-between transition-all";
+                const c2T = card2.querySelector('.card-t');
+                const c2C = card2.querySelector('.card-stats-content');
+                if (c2T) c2T.className = "h-2.5 rounded-full w-16 bg-slate-800 card-t";
+                if (c2C) c2C.innerHTML = `<div class="h-10 w-full border border-dashed border-slate-800 rounded flex items-center justify-center font-mono text-[9px] text-slate-800 placeholder-box">[METRIC_BLOK]</div>`;
+              }
+
+            } else if (stage === 2) {
+              mock.className = "w-full max-w-xl rounded-2xl border border-slate-700 bg-slate-950/40 h-[380px] transition-all duration-500 overflow-hidden flex flex-col";
+              if (hBar) hBar.style.borderColor = "rgba(255, 255, 255, 0.08)";
+              if (titleBar) titleBar.className = "w-36 h-3 rounded-full bg-slate-700 transition-all";
+              if (actionBtn) actionBtn.className = "w-6 h-6 rounded bg-indigo-500/20 transition-all opacity-100 flex items-center justify-center";
+              if (sidebar) sidebar.style.borderColor = "rgba(255, 255, 255, 0.08)";
+              
+              document.querySelectorAll('.sb-item').forEach(e => {
+                e.className = "h-6 rounded border border-slate-700 bg-slate-900/40 flex items-center gap-2 px-1.5 sb-item";
+                const icon = e.querySelector('.sb-icon');
+                const txt = e.querySelector('.sb-text');
+                if (icon) icon.className = "w-3.5 h-3.5 rounded-sm bg-indigo-400/25 sb-icon";
+                if (txt) txt.className = "h-2 rounded-full flex-1 bg-slate-700 sb-text";
+              });
+              
+              if (banner) {
+                banner.className = "p-4 rounded-xl border border-slate-700 bg-slate-900/40 flex justify-between items-center transition-all";
+                const bT = banner.querySelector('.banner-t');
+                const bS = banner.querySelector('.banner-s');
+                const bI = banner.querySelector('.banner-icon');
+                if (bT) bT.className = "h-3 rounded-full w-24 bg-slate-700 banner-t";
+                if (bS) bS.className = "h-2 rounded-full w-36 bg-slate-600 banner-s";
+                if (bI) bI.style.display = "none";
+              }
+              
+              if (card1) {
+                card1.className = "p-4 rounded-xl border border-slate-700 bg-slate-900/40 flex flex-col justify-between transition-all";
+                const c1T = card1.querySelector('.card-t');
+                const c1C = card1.querySelector('.card-chart-content');
+                if (c1T) c1T.className = "h-2.5 rounded-full w-12 bg-slate-700 card-t";
+                if (c1C) c1C.innerHTML = `<div class="h-10 w-full border border-dashed border-slate-700 rounded bg-slate-900/20 flex items-center justify-center font-mono text-[9px] text-slate-600">[COMP_GRID]</div>`;
+              }
+              
+              if (card2) {
+                card2.className = "p-4 rounded-xl border border-slate-700 bg-slate-900/40 flex flex-col justify-between transition-all";
+                const c2T = card2.querySelector('.card-t');
+                const c2C = card2.querySelector('.card-stats-content');
+                if (c2T) c2T.className = "h-2.5 rounded-full w-16 bg-slate-700 card-t";
+                if (c2C) c2C.innerHTML = `<div class="h-10 w-full border border-dashed border-slate-700 rounded bg-slate-900/20 flex items-center justify-center font-mono text-[9px] text-slate-600">[COMP_DATA]</div>`;
+              }
+
+            } else if (stage === 3) {
+              mock.className = "w-full max-w-xl rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur-sm h-[400px] transition-all duration-500 overflow-hidden flex flex-col";
+              if (hBar) hBar.style.borderColor = "rgba(255, 255, 255, 0.1)";
+              if (titleBar) titleBar.className = "w-36 h-3 rounded-full bg-white/5 transition-all";
+              if (actionBtn) actionBtn.className = "w-6 h-6 rounded bg-indigo-500/20 flex items-center justify-center opacity-100";
+              if (sidebar) sidebar.style.borderColor = "rgba(255, 255, 255, 0.1)";
+              
+              document.querySelectorAll('.sb-item').forEach(e => {
+                e.className = "h-6 rounded border border-white/5 bg-white/[0.02] flex items-center gap-2 px-1.5 sb-item";
+                const icon = e.querySelector('.sb-icon');
+                const txt = e.querySelector('.sb-text');
+                if (icon) icon.className = "w-3.5 h-3.5 rounded-sm bg-indigo-400/20 sb-icon";
+                if (txt) txt.className = "h-2 rounded-full flex-1 bg-slate-600 sb-text";
+              });
+              
+              if (banner) {
+                banner.className = "p-4 rounded-xl border border-white/5 bg-white/[0.01] flex justify-between items-center transition-all";
+                const bT = banner.querySelector('.banner-t');
+                const bS = banner.querySelector('.banner-s');
+                const bI = banner.querySelector('.banner-icon');
+                if (bT) bT.className = "h-3 rounded-full w-24 bg-white banner-t";
+                if (bS) bS.className = "h-2 rounded-full w-36 bg-slate-500 banner-s";
+                if (bI) bI.style.display = "flex";
+              }
+              
+              if (card1) {
+                card1.className = "p-4 rounded-xl border border-white/5 bg-white/[0.01] flex flex-col justify-between transition-all";
+                const c1T = card1.querySelector('.card-t');
+                const c1C = card1.querySelector('.card-chart-content');
+                if (c1T) c1T.className = "h-2.5 rounded-full w-12 bg-slate-400 card-t";
+                if (c1C) c1C.innerHTML = `
+                  <div class="flex gap-2 items-end h-16 pt-2 w-full">
+                    <div class="w-full bg-slate-700 rounded-t-sm h-[15%] transition-all"></div>
+                    <div class="w-full bg-slate-700 rounded-t-sm h-[15%] transition-all"></div>
+                    <div class="w-full bg-slate-700 rounded-t-sm h-[15%] transition-all"></div>
+                    <div class="w-full bg-slate-700 rounded-t-sm h-[15%] transition-all"></div>
+                    <div class="w-full bg-slate-700 rounded-t-sm h-[15%] transition-all"></div>
+                  </div>
+                `;
+              }
+              
+              if (card2) {
+                card2.className = "p-4 rounded-xl border border-white/5 bg-white/[0.01] flex flex-col justify-between transition-all";
+                const c2T = card2.querySelector('.card-t');
+                const c2C = card2.querySelector('.card-stats-content');
+                if (c2T) c2T.className = "h-2.5 rounded-full w-16 bg-slate-400 card-t";
+                if (c2C) c2C.innerHTML = `
+                  <div class="flex flex-col gap-1.5 mt-2">
+                    <span class="text-xl font-heading font-extrabold leading-none text-slate-400">$00,000</span>
+                    <span class="text-[9px] text-emerald-400 font-mono">+12.4% vs prev</span>
+                  </div>
+                `;
+              }
+
+            } else {
+              mock.className = "w-full max-w-xl rounded-2xl border border-indigo-500/20 bg-[#09090b]/85 backdrop-blur-xl shadow-glow h-[420px] transition-all duration-500 overflow-hidden flex flex-col";
+              const bGlow = document.getElementById('mock-backdrop-glow');
+              if (bGlow) bGlow.className = "absolute w-[60%] h-[60%] bg-indigo-500/10 rounded-full blur-[80px] opacity-100 transition-opacity duration-700 pointer-events-none";
+              if (hBar) hBar.style.borderColor = "rgba(99, 102, 241, 0.2)";
+              if (titleBar) titleBar.className = "w-36 h-3 rounded-full bg-indigo-500/20 transition-all";
+              if (actionBtn) actionBtn.className = "w-6 h-6 rounded bg-indigo-500/30 flex items-center justify-center opacity-100 border border-indigo-500/30";
+              if (sidebar) sidebar.style.borderColor = "rgba(99, 102, 241, 0.2)";
+              
+              document.querySelectorAll('.sb-item').forEach(e => {
+                e.className = "h-6 rounded border border-indigo-500/15 bg-indigo-950/20 flex items-center gap-2 px-1.5 sb-item";
+                const icon = e.querySelector('.sb-icon');
+                const txt = e.querySelector('.sb-text');
+                if (icon) icon.className = "w-3.5 h-3.5 rounded-sm bg-indigo-400/30 sb-icon";
+                if (txt) txt.className = "h-2 rounded-full flex-1 bg-slate-300 sb-text";
+              });
+              
+              if (banner) {
+                banner.className = "p-4 rounded-xl border border-indigo-500/20 bg-indigo-950/10 flex justify-between items-center transition-all";
+                const bT = banner.querySelector('.banner-t');
+                const bS = banner.querySelector('.banner-s');
+                const bI = banner.querySelector('.banner-icon');
+                if (bT) bT.className = "h-3 rounded-full w-24 bg-white banner-t";
+                if (bS) bS.className = "h-2 rounded-full w-36 bg-slate-400 banner-s";
+                if (bI) bI.style.display = "flex";
+              }
+              
+              if (card1) {
+                card1.className = "p-4 rounded-xl border border-indigo-500/20 bg-[#09090b]/90 flex flex-col justify-between transition-all shadow-glow";
+                const c1T = card1.querySelector('.card-t');
+                const c1C = card1.querySelector('.card-chart-content');
+                if (c1T) c1T.className = "h-2.5 rounded-full w-12 bg-indigo-400/70 card-t";
+                if (c1C) c1C.innerHTML = `
+                  <div class="flex gap-2 items-end h-16 pt-2 w-full">
+                    <div class="w-full bg-indigo-400 rounded-t-sm h-[40%] transition-all duration-500"></div>
+                    <div class="w-full bg-indigo-400 rounded-t-sm h-[70%] transition-all duration-500"></div>
+                    <div class="w-full bg-indigo-400 rounded-t-sm h-[50%] transition-all duration-500"></div>
+                    <div class="w-full bg-indigo-400 rounded-t-sm h-[90%] transition-all duration-500"></div>
+                    <div class="w-full bg-indigo-400 rounded-t-sm h-[60%] transition-all duration-500"></div>
+                  </div>
+                `;
+              }
+              
+              if (card2) {
+                card2.className = "p-4 rounded-xl border border-indigo-500/20 bg-[#09090b]/90 flex flex-col justify-between transition-all shadow-glow";
+                const c2T = card2.querySelector('.card-t');
+                const c2C = card2.querySelector('.card-stats-content');
+                if (c2T) c2T.className = "h-2.5 rounded-full w-16 bg-cyan-400/70 card-t";
+                if (c2C) c2C.innerHTML = `
+                  <div class="flex flex-col gap-1.5 mt-2">
+                    <span class="text-xl font-heading font-extrabold leading-none text-white">$142,830</span>
+                    <span class="text-[9px] text-emerald-400 font-mono">+12.4% vs prev</span>
+                  </div>
+                `;
+              }
+            }
+          }
+        }
+      });
+
+      // 12. SECTION 6: APP SHOWCASE SLIDES
+      gsap.to({}, {
+        scrollTrigger: {
+          trigger: "#appdev",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            
+            // Map to slide
+            let idx = 0;
+            if (p < 0.35) idx = 0;
+            else if (p < 0.7) idx = 1;
+            else idx = 2;
+
+            document.getElementById('phone-screen-slider').style.transform = `translateX(${idx * -100}%)`;
+            
+            // Info highlights
+            document.querySelectorAll('#appdev [id^="app-card-"]').forEach((card, cIdx) => {
+              if (cIdx === idx) {
+                card.className = "p-5 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 transition-all duration-300";
+                card.style.opacity = "1";
+              } else {
+                card.className = "p-5 rounded-2xl border border-white/5 opacity-40 transition-all duration-300";
+              }
+            });
+
+            // Backdrops
+            document.getElementById('phone-glow-0').style.opacity = idx === 0 ? "1" : "0";
+            document.getElementById('phone-glow-1').style.opacity = idx === 1 ? "1" : "0";
+            document.getElementById('phone-glow-2').style.opacity = idx === 2 ? "1" : "0";
+
+            // Device Rotation
+            document.getElementById('phone-shell').style.transform = `perspective(1200px) rotateY(${-15 + p * 30}deg) rotateX(${8 - p * 16}deg) scale(1.02)`;
+
+            // Screen interactions based on viewport scroll
+            if (idx === 0) {
+              if (p > 0.12) {
+                document.getElementById('phone-notif').className = "mt-4 p-3 rounded-xl border border-cyan-500/20 bg-cyan-500/10 backdrop-blur-md flex items-start gap-2.5 opacity-100 transform translate-y-0 transition-all duration-500";
+              } else {
+                document.getElementById('phone-notif').className = "mt-4 p-3 rounded-xl border border-cyan-500/20 bg-cyan-500/10 backdrop-blur-md flex items-start gap-2.5 opacity-0 transform -translate-y-4 transition-all duration-500";
+              }
+              document.getElementById('phone-chart-ring').setAttribute('stroke-dashoffset', 301 - 296 * (p * 2.8));
+            } else if (idx === 1) {
+              const factor = (p - 0.35) / 0.35;
+              document.getElementById('phone-map-pin1').style.opacity = factor > 0.1 ? "1" : "0";
+              document.getElementById('phone-map-pin2').style.opacity = factor > 0.5 ? "1" : "0";
+              document.getElementById('phone-map-route').setAttribute('stroke-dashoffset', 100 - 100 * factor);
+            }
+          }
+        }
+      });
+
+      // 13. SECTION 8: PROCESS PROTOCOL
+      gsap.to({}, {
+        scrollTrigger: {
+          trigger: "#process",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            const idx = Math.max(0, Math.min(6, Math.floor(p * 7)));
+            
+            // Highlights steps list
+            document.querySelectorAll('#process-steps-list .process-step-card').forEach((card, cIdx) => {
+              if (cIdx === idx) {
+                card.className = "p-4 rounded-2xl border border-indigo-500 bg-indigo-500/5 shadow-[0_0_15px_rgba(99,102,241,0.15)] scale-102 transition-all duration-300 flex items-start gap-4 process-step-card";
+                card.querySelector('.s-num').className = "font-mono text-xs font-bold mt-1 text-indigo-400 s-num";
+                card.querySelector('.s-icon').className = "p-2 rounded-lg border bg-indigo-500/10 border-indigo-500/25 text-indigo-400 mt-0.5 s-icon";
+                card.querySelector('.s-title').className = "text-sm font-heading font-bold text-white s-title";
+              } else if (idx >= cIdx) {
+                card.className = "p-4 rounded-2xl border border-white/10 opacity-70 transition-all duration-300 flex items-start gap-4 process-step-card";
+                card.querySelector('.s-num').className = "font-mono text-xs font-bold mt-1 text-indigo-400 s-num";
+                card.querySelector('.s-icon').className = "p-2 rounded-lg border bg-white/5 border-white/5 text-slate-300 mt-0.5 s-icon";
+                card.querySelector('.s-title').className = "text-sm font-heading font-bold text-white s-title";
+              } else {
+                card.className = "p-4 rounded-2xl border border-white/5 opacity-20 transition-all duration-300 flex items-start gap-4 process-step-card";
+                card.querySelector('.s-num').className = "font-mono text-xs font-bold mt-1 text-slate-600 s-num";
+                card.querySelector('.s-icon').className = "p-2 rounded-lg border bg-white/5 border-white/5 text-slate-600 mt-0.5 s-icon";
+                card.querySelector('.s-title').className = "text-sm font-heading font-bold text-slate-600 s-title";
+              }
+            });
+
+            // HUD Updates
+            document.getElementById('hud-stage-num').innerText = `STAGE_${idx + 1}`;
+            const opNames = ['DISCOVERY & AUDIT', 'STRATEGY ARCHITECTURE', 'INTERFACE DESIGN', 'FULLSTACK DEV', 'AI ORCHESTRATION', 'SYSTEM VALIDATION', 'LAUNCH & HANDOFF'];
+            document.getElementById('hud-op-name').innerText = opNames[idx];
+            document.getElementById('hud-syn-code').innerText = `AETH_PROTO_0${idx + 1}`;
+            document.getElementById('hud-completion-pct').innerText = `${Math.round(((idx + 1) / 7) * 100)}%`;
+          }
+        }
+      });
+
+      // 14. STATS & TESTIMONIAL TAB TRIGGER
+      const testimonials = [
+        {
+          quote: "Aetheria replaced our entire operations desk with an autonomous agentic mesh. Our conversion latency dropped to seconds and cost decreased by 80%.",
+          name: "Marcus Vance",
+          role: "VP of Product, QuantCorp",
+          avatar: "MV"
+        },
+        {
+          quote: "The self-assembling dashboard they designed for our platform feels like something out of science fiction. Our users are completely wowed by the UI flow.",
+          name: "Elena Rostova",
+          role: "CTO, Veloce.io",
+          avatar: "ER"
+        }
+      ];
+
+      function switchTestimonial(idx) {
+        document.getElementById('t-dot-0').className = idx === 0 ? "w-6 h-2.5 rounded-full bg-indigo-400 transition-all" : "w-2.5 h-2.5 rounded-full bg-slate-800 transition-all";
+        document.getElementById('t-dot-1').className = idx === 1 ? "w-6 h-2.5 rounded-full bg-indigo-400 transition-all" : "w-2.5 h-2.5 rounded-full bg-slate-800 transition-all";
+
+        document.getElementById('t-quote-text').innerText = `"${testimonials[idx].quote}"`;
+        document.getElementById('t-avatar-txt').innerText = testimonials[idx].avatar;
+        document.getElementById('t-name-txt').innerText = testimonials[idx].name;
+        document.getElementById('t-role-txt').innerText = testimonials[idx].role;
+      }
+
+      // 15. CONTACT PIPELINE UNLOCK CONNECTION
+      const contactPath = document.getElementById('final-pipeline-path');
+      const contactPulse = document.getElementById('final-pipeline-pulse');
+      const contactPathLen = contactPath.getTotalLength();
+      contactPath.style.strokeDasharray = contactPathLen;
+      contactPath.style.strokeDashoffset = contactPathLen;
+
+      let submitActive = false;
+
+      gsap.to({}, {
+        scrollTrigger: {
+          trigger: "#contact",
+          start: "top bottom",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            
+            contactPath.style.strokeDashoffset = contactPathLen * (1 - p);
+            
+            const pt = contactPath.getPointAtLength(p * contactPathLen);
+            contactPulse.setAttribute('cx', pt.x);
+            contactPulse.setAttribute('cy', pt.y);
+            contactPulse.setAttribute('opacity', p > 0.05 && p < 0.95 ? 1 : 0);
+
+            // Unlock submit button
+            const btn = document.getElementById('dispatch-btn');
+            const statusLight = document.getElementById('contact-status-light');
+            
+            if (p >= 0.92) {
+              if (!submitActive) {
+                submitActive = true;
+                statusLight.className = "w-2 h-2 rounded-full bg-purple-500 animate-pulse";
+                btn.disabled = false;
+                btn.className = "w-full py-4 rounded-full font-semibold text-sm flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-[0_4px_20px_rgba(139,92,246,0.3)] hover:opacity-90 cursor-pointer";
+                btn.querySelector('span').innerText = "TRANSMIT DISPATCH";
+                btn.querySelector('i').className = "w-4 h-4 text-white";
+                
+                // Highlight button flash
+                gsap.to(btn, {
+                  boxShadow: '0 0 25px rgba(139, 92, 246, 0.6)',
+                  borderColor: '#8b5cf6',
+                  duration: 0.4,
+                  yoyo: true,
+                  repeat: 1
+                });
+              }
+            } else {
+              submitActive = false;
+              statusLight.className = "w-2 h-2 rounded-full bg-slate-800";
+              btn.disabled = true;
+              btn.className = "w-full py-4 rounded-full font-semibold text-sm flex items-center justify-center gap-2 transition-all bg-white/5 border border-white/5 text-slate-600 cursor-not-allowed";
+              btn.querySelector('span').innerText = "NODE LOCKED // CONNECT PIPELINE";
+              btn.querySelector('i').className = "w-4 h-4 text-slate-600";
+            }
+          }
+        }
+      });
+
+      // Submit Form Animation
+      function transmitDispatch(e) {
+        e.preventDefault();
+        if (!submitActive) return;
+        
+        const container = document.getElementById('form-container');
+        container.innerHTML = `
+          <div class="flex flex-col items-center justify-center py-16 text-center">
+            <div class="w-14 h-14 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-6">
+              <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span>
+            </div>
+            <h4 class="text-xl font-heading font-extrabold text-white mb-2">Transmitting Payload...</h4>
+            <span class="font-mono text-[10px] text-slate-500">writing_to_ledger_db_v103 // success</span>
+          </div>
+        `;
+
+        setTimeout(() => {
+          alert("Dispatch Logged. Cognitive sync initiated.");
+          location.reload();
+        }, 1600);
+      }
+
+      // 15. Quote Modal Operations
+      function openQuoteModal() {
+        const modal = document.getElementById('quote-modal');
+        if (modal) {
+          modal.className = "fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md opacity-100 pointer-events-auto transition-all duration-300";
+          updateFormPipeline();
+        }
+      }
+
+      function closeQuoteModal() {
+        const modal = document.getElementById('quote-modal');
+        if (modal) {
+          modal.className = "fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300";
+        }
+      }
+
+      function updateFormPipeline() {
+        const nameVal = document.getElementById('q-name').value.trim();
+        const emailVal = document.getElementById('q-email').value.trim();
+        const phoneVal = document.getElementById('q-phone').value.trim();
+        const serviceVal = document.getElementById('q-service').value;
+        const msgVal = document.getElementById('q-message').value.trim();
+
+        const nameOk = nameVal.length > 0;
+        const emailOk = emailVal.length > 0 && emailVal.includes('@');
+        const phoneOk = phoneVal.length > 0;
+        const serviceOk = serviceVal !== "";
+        const msgOk = msgVal.length > 0;
+
+        const node1 = document.getElementById('qn-1');
+        const node2 = document.getElementById('qn-2');
+        const node3 = document.getElementById('qn-3');
+        const node4 = document.getElementById('qn-4');
+        const node5 = document.getElementById('qn-5');
+        const node6 = document.getElementById('qn-6');
+
+        const path1 = document.getElementById('qp-1');
+        const path2 = document.getElementById('qp-2');
+        const path3 = document.getElementById('qp-3');
+        const path4 = document.getElementById('qp-4');
+        const path5 = document.getElementById('qp-5');
+
+        const activeColor = '#0ea5e9'; // neon cyan
+        const activePurple = '#a855f7'; // neon purple
+        const inactiveColor = 'rgba(255,255,255,0.3)';
+        const inactivePath = 'rgba(255,255,255,0.05)';
+
+        // Update name status
+        if (node1) {
+          node1.style.fill = nameOk ? activeColor : inactiveColor;
+          node1.style.filter = nameOk ? 'drop-shadow(0 0 6px #0ea5e9)' : 'none';
+        }
+        if (path1) {
+          path1.style.stroke = nameOk && emailOk ? activeColor : inactivePath;
+        }
+
+        // Update email status
+        if (node2) {
+          node2.style.fill = emailOk ? activeColor : inactiveColor;
+          node2.style.filter = emailOk ? 'drop-shadow(0 0 6px #0ea5e9)' : 'none';
+        }
+        if (path2) {
+          path2.style.stroke = emailOk && phoneOk ? activeColor : inactivePath;
+        }
+
+        // Update phone status
+        if (node3) {
+          node3.style.fill = phoneOk ? activeColor : inactiveColor;
+          node3.style.filter = phoneOk ? 'drop-shadow(0 0 6px #0ea5e9)' : 'none';
+        }
+        if (path3) {
+          path3.style.stroke = phoneOk && serviceOk ? activeColor : inactivePath;
+        }
+
+        // Update service status
+        if (node4) {
+          node4.style.fill = serviceOk ? activeColor : inactiveColor;
+          node4.style.filter = serviceOk ? 'drop-shadow(0 0 6px #0ea5e9)' : 'none';
+        }
+        if (path4) {
+          path4.style.stroke = serviceOk && msgOk ? activeColor : inactivePath;
+        }
+
+        // Update message status
+        if (node5) {
+          node5.style.fill = msgOk ? activeColor : inactiveColor;
+          node5.style.filter = msgOk ? 'drop-shadow(0 0 6px #0ea5e9)' : 'none';
+        }
+
+        const allFilled = nameOk && emailOk && phoneOk && serviceOk && msgOk;
+        if (path5) {
+          path5.style.stroke = allFilled ? activePurple : inactivePath;
+        }
+        if (node6) {
+          node6.style.fill = allFilled ? activePurple : inactiveColor;
+          node6.style.filter = allFilled ? 'drop-shadow(0 0 8px #a855f7)' : 'none';
+        }
+
+        const btn = document.getElementById('q-submit-btn');
+        if (btn) {
+          if (allFilled) {
+            btn.disabled = false;
+            btn.className = "w-full py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-[0_4px_20px_rgba(14,165,233,0.3)] hover:opacity-95 cursor-pointer";
+            btn.innerHTML = `<span>Submit Transmission</span> <i data-lucide="send" class="w-4 h-4 text-white"></i>`;
+            if (window.lucide) window.lucide.createIcons();
+          } else {
+            btn.disabled = true;
+            btn.className = "w-full py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all bg-white/5 border border-white/5 text-slate-600 cursor-not-allowed";
+            btn.innerHTML = `<span>Pipeline Fragmented</span>`;
+          }
+        }
+      }
+
+      function submitQuoteForm(e) {
+        e.preventDefault();
+        const form = document.getElementById('quote-form');
+        const container = form.parentElement;
+        
+        container.innerHTML = `
+          <div class="flex flex-col items-center justify-center py-16 text-center animate-fade-in">
+            <div class="w-14 h-14 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-6">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            </div>
+            <h4 class="text-xl font-heading font-extrabold text-white mb-2">Transmission Established</h4>
+            <p class="text-xs text-slate-400 max-w-sm mb-4">Your parameters have been securely piped to the ecosystem. Our cognitive agents will sync with you shortly.</p>
+            <span class="font-mono text-[9px] text-slate-600">quote_port // pipeline_active // logs_written</span>
+          </div>
+        `;
+
+        setTimeout(() => {
+          closeQuoteModal();
+          setTimeout(() => {
+            location.reload();
+          }, 300);
+        }, 3000);
+      }
+
+      // 16. Monitor active nav underline links on scroll
+      window.addEventListener('scroll', () => {
+        const sections = ['services', 'agentic', 'automation', 'webdev', 'portfolio', 'contact'];
+        const scrollPos = window.scrollY + window.innerHeight / 3;
+        
+        sections.forEach(secId => {
+          const el = document.getElementById(secId);
+          const link = document.querySelector(`.nav-link[data-sec="${secId}"]`);
+          if (el && link) {
+            const top = el.offsetTop;
+            const height = el.offsetHeight;
+            if (scrollPos >= top && scrollPos < top + height) {
+              document.querySelectorAll('.nav-link').forEach(l => l.className = "nav-link cursor-pointer hover:text-white transition-colors py-1 px-1.5 relative text-slate-400");
+              link.className = "nav-link cursor-pointer hover:text-white transition-colors py-1 px-1.5 relative text-white";
+            }
+          }
+        });
+      }, { passive: true });
+    </script>
+  </body>
+</html>
